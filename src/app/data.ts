@@ -129,7 +129,140 @@ export const projects: Project[] = [
   },
 ]
 
-export const team = [
+export type WebsitePackage = {
+  number: string
+  slug: string
+  name: string
+  price: string
+  priceNote: string
+  recommended?: boolean
+  bestFor: string
+  need: string
+  lead: string
+  delivery: string
+  includes: string[]
+}
+
+export const packages: WebsitePackage[] = [
+  {
+    number: '01',
+    slug: 'essential',
+    name: 'Essential',
+    price: 'R5,500',
+    priceNote: 'once-off',
+    bestFor: 'Getting started',
+    need: 'We need a clean, focused one-page website to get online properly.',
+    lead: 'One scrolling page',
+    delivery: 'about 1 to 2 weeks',
+    includes: [
+      'Hero, about, services and contact sections',
+      'Mobile and desktop responsive',
+      'WhatsApp button or contact form',
+      'Basic on-page SEO',
+      'Domain connection and launch',
+      '2 revision rounds',
+      '7 days post-launch support',
+      'Business email available as an add-on (R1,500)',
+    ],
+  },
+  {
+    number: '02',
+    slug: 'business',
+    name: 'Business',
+    price: 'R10,500',
+    priceNote: 'once-off',
+    recommended: true,
+    bestFor: 'A complete website',
+    need: 'We need a multi-page business website with SEO, analytics and business email setup.',
+    lead: 'Everything in Essential, plus:',
+    delivery: 'about 2 to 4 weeks',
+    includes: [
+      'Up to 5 custom pages',
+      'Technical SEO, sitemap and Search Console',
+      'Google Analytics setup, subject to consent',
+      'Google Business Profile guidance',
+      'Business email configuration',
+      '3 revision rounds',
+      '14 days post-launch support',
+    ],
+  },
+  {
+    number: '03',
+    slug: 'premium',
+    name: 'Premium',
+    price: 'from R19,500',
+    priceNote: 'starting price',
+    bestFor: 'Advanced corporate site',
+    need: 'We need an editable corporate site with custom enquiry workflows and tuning.',
+    lead: 'Everything in Business, plus:',
+    delivery: 'about 4 to 8 weeks',
+    includes: [
+      'Up to 8 custom pages',
+      'Advanced design and interactions',
+      'CMS integration for editable content',
+      'Custom forms and enquiry workflows',
+      'Advanced SEO and performance tuning',
+      'Analytics and conversion tracking',
+      '4 revision rounds',
+      '30 days support and handover session',
+    ],
+  },
+]
+
+export type CarePlan = {
+  number: string
+  name: string
+  price: string
+  cadence: string
+  description: string
+}
+
+export const carePlans: CarePlan[] = [
+  {
+    number: '01',
+    name: 'Care Basic',
+    price: 'R599',
+    cadence: '/ month',
+    description:
+      'Routine updates, scheduled backups, basic uptime monitoring and a monthly maintenance check.',
+  },
+  {
+    number: '02',
+    name: 'Care Plus',
+    price: 'R999',
+    cadence: '/ month',
+    description:
+      'Everything in Basic, plus up to 1 hour of minor content changes, a 48-business-hour response target and a monthly report.',
+  },
+  {
+    number: '03',
+    name: 'Care Pro',
+    price: 'R1,799',
+    cadence: '/ month',
+    description:
+      'Everything in Plus, plus up to 3 hours of minor changes, priority support and a monthly performance report.',
+  },
+]
+
+export const carePlansNote =
+  'Unused hours do not roll over. A minor change is a text, image or small layout edit on an existing page. New pages and features are quoted separately. Response targets are not resolution guarantees. Hosting and third-party licences are excluded. Plans cover websites built by Solucon.'
+
+export const customSystems = [
+  ['Custom dashboards', 'Admin and client systems with login, roles, data management and reporting.'],
+  ['Integrations', 'POS, accounting, stock and APIs connected so information flows without re-typing.'],
+  ['Web applications', 'Purpose-built web applications and databases for internal or customer-facing work.'],
+  ['Learning projects', 'Digital learning tools and resources for educators, schools and training providers.'],
+]
+
+export type TeamMember = {
+  name: string
+  role: string
+  note?: string
+  image?: string
+  linkedin?: string
+}
+
+export const team: TeamMember[] = [
   {
     name: 'Remoratile Tjia',
     role: 'Founder · Design & engineering',
@@ -145,11 +278,9 @@ export const team = [
     linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Mothibi%20Malebana',
   },
   {
-    name: 'Willie Van Rooyen',
-    role: 'Technical Engineer',
-    note: 'Technician at Pedion.',
-    image: '/team/willie-van-rooyen.jpg',
-    linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Willie%20Van%20Rooyen',
+    name: 'Bontle Tjia',
+    role: 'Marketing Manager',
+    image: '/team/bontle-tjia.jpg',
   },
 ]
 
