@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowIcon, ContactBand, Kicker, PageHero, Split } from '../components'
+import { ArrowIcon, ContactBand, Kicker, PackageIcon, PageHero, Split } from '../components'
 import { carePlans, carePlansNote, customSystems, packages } from '../data'
 
 export default function ServicesPage() {
@@ -14,6 +14,48 @@ export default function ServicesPage() {
         title="Websites that work for your business."
         intro="Three fixed-scope website packages priced in South African Rand, with optional monthly care plans. Domain, hosting and third-party subscriptions are paid directly to providers. 50% deposit, 50% before handover."
       />
+
+      <section className="pkg-showcase" aria-labelledby="packages-heading">
+        <div className="wrap">
+          <div className="pkg-showcase__head">
+            <Kicker tone="light">Packages</Kicker>
+            <h2 id="packages-heading">Pick the right starting point.</h2>
+          </div>
+          <div className="pkg-cards">
+            {packages.map((pkg) => (
+              <article
+                key={pkg.slug}
+                className={`pkg-card ${pkg.recommended ? 'pkg-card--featured' : ''}`}
+              >
+                <div className="pkg-card__top">
+                  <span className="pkg-card__icon" aria-hidden="true">
+                    <PackageIcon slug={pkg.slug} />
+                  </span>
+                  <div className="pkg-card__price-wrap">
+                    <span className="pkg-card__price">{pkg.price}</span>
+                    <span className="mono pkg-card__note">{pkg.priceNote}</span>
+                  </div>
+                </div>
+                <div className="pkg-card__title-row">
+                  <h3>{pkg.name}</h3>
+                  {pkg.recommended && (
+                    <span className="mono pkg-card__badge">Recommended</span>
+                  )}
+                </div>
+                <p className="pkg-card__summary">{pkg.bestFor} · Delivery: {pkg.delivery}</p>
+                <p className="pkg-card__desc">{pkg.need}</p>
+                <a
+                  className={`button pkg-card__cta ${pkg.recommended ? 'button--signal' : 'button--ink'}`}
+                  href={`#${pkg.slug}`}
+                  onClick={() => setActive(packages.indexOf(pkg))}
+                >
+                  See what’s included <ArrowIcon />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="finder section">
         <div className="wrap finder__grid">
@@ -87,13 +129,21 @@ export default function ServicesPage() {
             <h2 data-reveal="words"><Split text="Keep your site healthy." /></h2>
             <p data-reveal>Optional ongoing maintenance after your post-launch support window.</p>
           </div>
-          <ol className="principle-grid care-grid" data-reveal="stagger">
+          <ol className="care-cards" data-reveal="stagger">
             {carePlans.map((plan) => (
-              <li key={plan.name}>
-                <span className="principle-grid__no">{plan.number}</span>
-                <p className="care-card__price">{plan.price} <span className="mono">{plan.cadence}</span></p>
+              <li key={plan.name} className="pkg-card">
+                <div className="pkg-card__top">
+                  <span className="mono pkg-card__index">[ {plan.number} ]</span>
+                  <div className="pkg-card__price-wrap">
+                    <span className="pkg-card__price">{plan.price}</span>
+                    <span className="mono pkg-card__note">{plan.cadence}</span>
+                  </div>
+                </div>
                 <h3>{plan.name}</h3>
-                <p>{plan.description}</p>
+                <p className="pkg-card__desc">{plan.description}</p>
+                <Link className="button button--ink pkg-card__cta" to="/contact">
+                  Ask about {plan.name} <ArrowIcon />
+                </Link>
               </li>
             ))}
           </ol>
