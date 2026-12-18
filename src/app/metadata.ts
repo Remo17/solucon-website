@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const origin = 'https://solucon-website-prod.web.app'
+const origin = 'https://solucon.co.za'
 const pages: Record<string, [string, string]> = {
   '/': ['Solucon | Websites, software & connected systems', 'South African digital design and development for businesses and educators. Explore websites, web applications and learning projects, then discuss your brief.'],
   '/services': ['Services | Solucon', 'Custom software, websites, domains, hosting, TLS and HTTPS, business email and Google Workspace, APIs and education technology from Solucon.'],
