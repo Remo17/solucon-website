@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { ContactBand, Kicker, PageHero, Split } from '../components'
 import { principles, team } from '../data'
 
@@ -20,28 +21,38 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="team section section--ink">
+      <section id="team" className="team section section--paper-2">
         <div className="wrap">
-          <div className="section-head section-head--light">
-            <Kicker index="02" tone="light">People</Kicker>
-            <h2 data-reveal="words"><Split text="A small team, close to the work." /></h2>
-            <p data-reveal>The people who scope, design and engineer every project.</p>
+          <div className="team__head">
+            <div className="team__head-top">
+              <span className="mono team__bracket">[ The team ]</span>
+              <span className="mono team__bracket">[ 02 ]</span>
+            </div>
+            <div className="team__head-row">
+              <div>
+                <h2 data-reveal="words"><Split text="A small team, close to the work." /></h2>
+                <p data-reveal>The people who scope, design and engineer every project.</p>
+              </div>
+              <Link className="link-underline team__cta" to="/contact">[ Start a project ]</Link>
+            </div>
           </div>
-          <ul className="team__grid" data-reveal="stagger">
-            {team.map((m) => (
-              <li key={m.name} className="member">
-                <figure className="member__photo">
+          <ul className="team-bento" data-reveal="stagger">
+            {team.map((m, i) => (
+              <li key={m.name} className={`team-tile ${i % 2 === 1 ? 'team-tile--flip' : ''}`}>
+                <figure className="team-tile__photo">
                   <span className="member__initials" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).filter((c) => c === c.toUpperCase()).join('')}</span>
                   {m.image && <img src={m.image} alt={`Portrait of ${m.name}`} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.hidden = true }} />}
                 </figure>
-                <span className="mono member__role">{m.role}</span>
-                <h3>{m.name}</h3>
-                {m.note && <p>{m.note}</p>}
-                {m.linkedin && (
-                  <a className="link-underline link-underline--light" href={m.linkedin} target="_blank" rel="noreferrer">
-                    {m.name.split(' ')[0]} on LinkedIn
-                  </a>
-                )}
+                <div className="team-tile__card">
+                  <span className="mono team-tile__role">[ {m.role} ]</span>
+                  <h3>{m.name}</h3>
+                  {m.note && <p>{m.note}</p>}
+                  {m.linkedin && (
+                    <a className="link-underline team-tile__link" href={m.linkedin} target="_blank" rel="noreferrer">
+                      {m.name.split(' ')[0]} on LinkedIn
+                    </a>
+                  )}
+                </div>
               </li>
             ))}
           </ul>

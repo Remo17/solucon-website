@@ -31,6 +31,34 @@ export function SocialIcon({ name }: { name: 'instagram' | 'x' | 'linkedin' }) {
   )
 }
 
+export function PackageIcon({ slug }: { slug: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="icon-package">
+      {slug === 'essential' && (
+        <>
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M3 9h18M7 13h5M7 16h8" />
+        </>
+      )}
+      {slug === 'business' && (
+        <>
+          <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
+          <path d="m3 12 9 4.5 9-4.5" />
+          <path d="m3 16.5 9 4.5 9-4.5" />
+        </>
+      )}
+      {slug !== 'essential' && slug !== 'business' && (
+        <>
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+          <circle cx="17" cy="9" r="2.2" />
+          <path d="M16 14.2a4.5 4.5 0 0 1 4.5 4.5" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 export function Logo({ compact = false, inverse = false }: { compact?: boolean; inverse?: boolean }) {
   const file = compact
     ? inverse ? '/assets/solucon-mark-light.svg' : '/assets/solucon-mark-dark.svg'
