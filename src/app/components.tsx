@@ -10,6 +10,27 @@ export function ArrowIcon({ direction = 'right' }: { direction?: 'right' | 'up-r
   )
 }
 
+export function SocialIcon({ name }: { name: 'instagram' | 'x' | 'linkedin' }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="icon-social">
+      {name === 'instagram' && (
+        <>
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <path d="M17.5 6.5h.01" />
+        </>
+      )}
+      {name === 'x' && <path d="M4 4l11.733 16h4.267l-11.733-16zM4 20l6.768-6.768M13.232 10.768L20 4" />}
+      {name === 'linkedin' && (
+        <>
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 export function Logo({ compact = false, inverse = false }: { compact?: boolean; inverse?: boolean }) {
   const file = compact
     ? inverse ? '/assets/solucon-mark-light.svg' : '/assets/solucon-mark-dark.svg'

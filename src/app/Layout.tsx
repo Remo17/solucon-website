@@ -1,7 +1,7 @@
 import type React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { ArrowIcon, Logo } from './components'
+import { ArrowIcon, Logo, SocialIcon } from './components'
 import { useSiteMotion } from './motion'
 import { usePageMetadata } from './metadata'
 
@@ -129,8 +129,15 @@ export default function Layout() {
             </div>
             <div className="footer-col">
               <span>Elsewhere</span>
-
-              <a href="https://www.linkedin.com/in/remoratile-tjia-412772205/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a className="footer-social" href="https://www.instagram.com/soluconza/" target="_blank" rel="noopener noreferrer" aria-label="Solucon on Instagram">
+                <SocialIcon name="instagram" /> Instagram
+              </a>
+              <a className="footer-social" href="https://x.com/soluconza" target="_blank" rel="noopener noreferrer" aria-label="Solucon on X">
+                <SocialIcon name="x" /> X
+              </a>
+              <a className="footer-social" href="https://www.linkedin.com/company/145326790/" target="_blank" rel="noopener noreferrer" aria-label="Solucon on LinkedIn">
+                <SocialIcon name="linkedin" /> LinkedIn
+              </a>
             </div>
           </div>
           <div className="footer-bottom">
