@@ -32,14 +32,16 @@ export default function AboutPage() {
               <li key={m.name} className="member">
                 <figure className="member__photo">
                   <span className="member__initials" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).filter((c) => c === c.toUpperCase()).join('')}</span>
-                  <img src={m.image} alt={`Portrait of ${m.name}`} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.hidden = true }} />
+                  {m.image && <img src={m.image} alt={`Portrait of ${m.name}`} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.hidden = true }} />}
                 </figure>
                 <span className="mono member__role">{m.role}</span>
                 <h3>{m.name}</h3>
-                <p>{m.note}</p>
-                <a className="link-underline link-underline--light" href={m.linkedin} target="_blank" rel="noreferrer">
-                  {m.name.split(' ')[0]} on LinkedIn
-                </a>
+                {m.note && <p>{m.note}</p>}
+                {m.linkedin && (
+                  <a className="link-underline link-underline--light" href={m.linkedin} target="_blank" rel="noreferrer">
+                    {m.name.split(' ')[0]} on LinkedIn
+                  </a>
+                )}
               </li>
             ))}
           </ul>

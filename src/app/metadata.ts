@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 const origin = 'https://solucon.co.za'
 const pages: Record<string, [string, string]> = {
   '/': ['Solucon | Websites, software & connected systems', 'South African digital design and development for businesses and educators. Explore websites, web applications and learning projects, then discuss your brief.'],
-  '/services': ['Services | Solucon', 'Custom software, websites, domains, hosting, TLS and HTTPS, business email and Google Workspace, APIs and education technology from Solucon.'],
+  '/services': ['Services & pricing | Solucon', 'Fixed-scope website packages from Solucon: Essential (R5,500), Business (R10,500) and Premium (from R19,500), plus monthly care plans from R599. Custom dashboards and integrations are quoted separately.'],
   '/work': ['Work | Solucon', 'Case studies for Bokamoso Geomatics and Taxila Secondary School, two live websites designed and built by Solucon.'],
   '/about': ['About & team | Solucon', 'Meet Remoratile Tjia and explore the principles behind Solucon, a South African technology company focused on useful design and practical engineering.'],
   '/contact': ['Discuss your project | Solucon', 'Contact Solucon in Modimolle, South Africa. Prepare an email brief for a website, web application or connected system.'],
