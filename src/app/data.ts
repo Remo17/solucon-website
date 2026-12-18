@@ -247,11 +247,25 @@ export const carePlans: CarePlan[] = [
 export const carePlansNote =
   'Unused hours do not roll over. A minor change is a text, image or small layout edit on an existing page. New pages and features are quoted separately. Response targets are not resolution guarantees. Hosting and third-party licences are excluded. Plans cover websites built by Solucon.'
 
-export const customSystems = [
-  ['Custom dashboards', 'Admin and client systems with login, roles, data management and reporting.'],
-  ['Integrations', 'POS, accounting, stock and APIs connected so information flows without re-typing.'],
-  ['Web applications', 'Purpose-built web applications and databases for internal or customer-facing work.'],
-  ['Learning projects', 'Digital learning tools and resources for educators, schools and training providers.'],
+export const customSystems: { id?: string; title: string; description: string }[] = [
+  {
+    title: 'Custom dashboards',
+    description: 'Admin and client systems with login, roles, data management and reporting.',
+  },
+  {
+    id: 'apis',
+    title: 'Integrations',
+    description: 'POS, accounting, stock and APIs connected so information flows without re-typing.',
+  },
+  {
+    title: 'Web applications',
+    description: 'Purpose-built web applications and databases for internal or customer-facing work.',
+  },
+  {
+    id: 'education',
+    title: 'Learning projects',
+    description: 'Digital learning tools and resources for educators, schools and training providers.',
+  },
 ]
 
 export type TeamMember = {
@@ -274,7 +288,6 @@ export const team: TeamMember[] = [
     name: 'Mothibi Malebana',
     role: 'Technical Engineer',
     note: '14× IBM certified.',
-    image: '/team/mothibi-malebana.jpg',
     linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Mothibi%20Malebana',
   },
   {

@@ -36,7 +36,7 @@ export default function ServicesPage() {
             </div>
           </div>
           <div className="finder__result" aria-live="polite" key={current.slug}>
-            <span className="mono">{current.recommended ? 'Recommended · Most popular' : 'Recommended'}</span>
+            <span className="mono">{current.recommended ? 'Recommended' : 'Selected package'}</span>
             <h3>{current.name}</h3>
             <p className="finder__price">{current.price} <span className="mono">{current.priceNote}</span></p>
             <p>{current.bestFor} · Delivery: {current.delivery}</p>
@@ -64,7 +64,15 @@ export default function ServicesPage() {
                 <p className="chapter__fit"><span className="mono">A good fit if</span>“{pkg.need}”</p>
                 <span className="mono">What’s included</span>
                 <ul data-reveal="stagger">
-                  {pkg.includes.map((item) => <li key={item}>{item}</li>)}
+                  {pkg.includes.map((item) => {
+                    const anchor =
+                      item === 'Domain connection and launch'
+                        ? 'domains'
+                        : item === 'Business email configuration'
+                          ? 'email'
+                          : undefined
+                    return <li key={item} id={anchor}>{item}</li>
+                  })}
                 </ul>
               </div>
             </div>
@@ -102,10 +110,10 @@ export default function ServicesPage() {
           <div data-reveal>
             <p className="lead">Custom dashboards, integrations and bespoke systems are not part of any website package. They are scoped individually and quoted after a paid discovery session.</p>
             <ul className="custom-list">
-              {customSystems.map(([title, desc]) => (
-                <li key={title}>
-                  <strong>{title}</strong>
-                  <span>{desc}</span>
+              {customSystems.map((item) => (
+                <li key={item.title} id={item.id}>
+                  <strong>{item.title}</strong>
+                  <span>{item.description}</span>
                 </li>
               ))}
             </ul>
