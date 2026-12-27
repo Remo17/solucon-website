@@ -2,6 +2,7 @@ import type React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { ArrowIcon, Logo, SocialIcon } from './components'
+import { company } from './company'
 import { useSiteMotion } from './motion'
 import { usePageMetadata } from './metadata'
 
@@ -92,8 +93,8 @@ export default function Layout() {
             ))}
           </nav>
           <div className="wrap mobile-menu__foot">
-            <a href="mailto:soluconza@gmail.com">soluconza@gmail.com</a>
-            <span>Modimolle, South Africa</span>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+            <span>{company.marketingLocation}</span>
           </div>
         </div>
       </header>
@@ -106,8 +107,8 @@ export default function Layout() {
         <div className="wrap">
           <div className="footer-lead">
             <p className="kicker kicker--light"><span>Write to us</span></p>
-            <a className="footer-email" href="mailto:soluconza@gmail.com">
-              soluconza@gmail.com <ArrowIcon direction="up-right" />
+            <a className="footer-email" href={`mailto:${company.email}`}>
+              {company.email} <ArrowIcon direction="up-right" />
             </a>
           </div>
           <div className="footer-grid">
@@ -120,11 +121,12 @@ export default function Layout() {
               <Link to="/">Home</Link>
               {navigation.map(([label, path]) => <Link key={path} to={path}>{label}</Link>)}
               <Link to="/contact">Contact</Link>
+              <Link to="/company">Company</Link>
             </div>
             <div className="footer-col">
               <span>Studio</span>
               <a href="https://www.google.com/maps?q=178+Kerk+Street+Modimolle" target="_blank" rel="noreferrer">
-                178 Kerk Street<br />Modimolle, South Africa
+                {company.address.street}<br />{company.address.city}, {company.address.province}
               </a>
             </div>
             <div className="footer-col">
@@ -141,8 +143,9 @@ export default function Layout() {
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Solucon</span>
-            <span>Designed and built in South Africa</span>
+            <span>© {new Date().getFullYear()} {company.legalName}</span>
+            <span>Reg. No. {company.registrationNumber} · Income Tax Ref: {company.incomeTaxRef}</span>
+            <Link to="/company">Company information</Link>
           </div>
         </div>
       </footer>

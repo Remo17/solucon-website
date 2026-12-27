@@ -343,13 +343,19 @@ a.directory__row:hover .directory__arrow svg { transform: translate(2px, -2px); 
 .facts__grid div { display: grid; gap: 10px; }
 .facts__grid .mono { color: var(--violet-text); }
 .facts__grid strong { font-family: var(--f-display); font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
+.facts__company { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+.facts__company .mono { display: block; margin-bottom: 10px; color: var(--violet-text); }
+.facts__company strong { display: block; font-family: var(--f-display); font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
+.facts__company p { margin-top: 8px; color: var(--muted); font-size: 15px; }
 
 /* ── Contact ────────────────────────────────────────────── */
 .contact-page__grid { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
 .contact-side { position: sticky; top: calc(var(--header) + 24px); }
 .contact-side__email { display: inline-block; font-family: var(--f-display); font-size: clamp(26px, 2.4vw, 34px); font-weight: 500; letter-spacing: -0.03em; background: linear-gradient(var(--signal), var(--signal)) 0 92% / 100% 0.3em no-repeat; transition: background-size 400ms var(--ease-out); overflow-wrap: anywhere; }
 .contact-side__email:hover { background-size: 100% 0.9em; }
-.contact-side__address { margin: 16px 0 48px; color: var(--muted); }
+.contact-side__address { margin: 16px 0 20px; color: var(--muted); }
+.contact-side__legal { margin: 0 0 48px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.contact-side__legal .link-underline { display: inline-block; margin-top: 10px; color: var(--ink); }
 .contact-steps { border-top: 1px solid var(--ink); }
 .contact-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .contact-steps .mono { padding-top: 3px; color: var(--violet-text); }
@@ -391,7 +397,22 @@ a.directory__row:hover .directory__arrow svg { transform: translate(2px, -2px); 
 .footer-col a { color: #dcddd3; transition: color 200ms; }
 .footer-col a:hover { color: var(--signal); }
 .footer-col .footer-social { display: inline-flex; align-items: center; gap: 10px; justify-self: start; }
-.footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-block: 24px 32px; border-top: 1px solid var(--line-light); color: var(--muted-light); font-size: 13px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; padding-block: 24px 32px; border-top: 1px solid var(--line-light); color: var(--muted-light); font-size: 13px; }
+.footer-bottom a { color: #dcddd3; }
+.footer-bottom a:hover { color: var(--signal); }
+
+/* ── Company information ────────────────────────────────── */
+.company-page__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); }
+.company-dl { display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.company-dl div { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.company-dl dt { color: var(--violet-text); }
+.company-dl dd { font-family: var(--f-display); font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; }
+.company-address { display: grid; gap: 4px; font-style: normal; font-family: var(--f-display); font-size: clamp(26px, 2.6vw, 36px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.company-note { margin-top: 20px; max-width: 42ch; color: var(--muted); }
+.company-contact { margin-bottom: 16px; font-family: var(--f-display); font-size: clamp(26px, 2.4vw, 34px); font-weight: 500; letter-spacing: -0.03em; }
+.company-page .button { margin-top: 28px; }
+.company-copy h2 { margin: 0 0 28px; font-family: var(--f-display); font-size: clamp(34px, 3.8vw, 58px); font-weight: 500; line-height: 0.98; letter-spacing: -0.042em; max-width: 16ch; }
+.company-copy__body { display: grid; gap: 18px; max-width: 68ch; color: var(--muted); }
 
 /* ── 404 ────────────────────────────────────────────────── */
 .not-found { position: relative; min-height: calc(100svh - var(--header)); display: grid; align-items: center; overflow: hidden; background: var(--ink); color: var(--white); }
@@ -462,7 +483,8 @@ a.directory__row:hover .directory__arrow svg { transform: translate(2px, -2px); 
   .process-track li:nth-child(3)::before { left: 0; }
   .process-track h3 { margin-top: 32px; }
   .cta-band__actions { flex-direction: column; align-items: flex-start; }
-  .finder__grid, .engagement__grid, .case__grid, .person__grid, .contact-page__grid { grid-template-columns: 1fr; }
+  .finder__grid, .engagement__grid, .case__grid, .person__grid, .contact-page__grid, .company-page__grid { grid-template-columns: 1fr; }
+  .facts__company { flex-direction: column; align-items: start; }
   .finder__result, .case__cover, .contact-side { position: static; }
   .chapter__grid { grid-template-columns: 1fr; }
   .principle-grid { grid-template-columns: 1fr; }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { ContactBand, Kicker, PageHero, Split } from '../components'
+import { company } from '../company'
 import { principles, team } from '../data'
 
 export default function AboutPage() {
@@ -9,7 +10,7 @@ export default function AboutPage() {
         index="03"
         eyebrow="About"
         title="Local insight. Careful execution."
-        intro="Solucon is a South African technology studio building clean, dependable systems for business and education."
+        intro="Solucon is a South African technology studio building clean, dependable systems for business and education. The studio is operated by SOLUCONZA (Pty) Ltd."
       />
 
       <section className="manifesto section">
@@ -79,9 +80,17 @@ export default function AboutPage() {
 
       <section className="facts section section--rule">
         <div className="wrap facts__grid" data-reveal="stagger">
-          <div><span className="mono">Based in</span><strong>Modimolle, South Africa</strong></div>
+          <div><span className="mono">Based in</span><strong>{company.marketingLocation}</strong></div>
           <div><span className="mono">Disciplines</span><strong>Design, engineering &amp; strategy</strong></div>
           <div><span className="mono">Works with</span><strong>Businesses &amp; educators</strong></div>
+        </div>
+        <div className="wrap facts__company" data-reveal>
+          <div>
+            <span className="mono">Registered company</span>
+            <strong>{company.legalName}</strong>
+            <p>Reg. No. {company.registrationNumber} · Income Tax Ref: {company.incomeTaxRef}</p>
+          </div>
+          <Link className="link-underline" to="/company">Company information</Link>
         </div>
       </section>
       <ContactBand />
