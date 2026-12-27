@@ -71,6 +71,16 @@ export default function CompanyPage() {
             <p className="company-contact" data-reveal>
               <a className="link-underline" href={`mailto:${company.email}`}>{company.email}</a>
             </p>
+            <ul className="contact-channels" data-reveal>
+              <li>
+                <span className="mono">Phone</span>
+                <a href={`tel:${company.phoneTel}`}>{company.phoneInternational}</a>
+              </li>
+              <li>
+                <span className="mono">WhatsApp Business</span>
+                <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer">{company.phoneInternational}</a>
+              </li>
+            </ul>
             <ul className="role-emails" data-reveal>
               {roleEmails.map((role) => (
                 <li key={role.email}>
@@ -80,8 +90,9 @@ export default function CompanyPage() {
               ))}
             </ul>
             <p className="company-note" data-reveal>
-              Use these role addresses for project, support, partnership, billing or legal correspondence.
-              The contact form on this website only prepares an email draft in your own mail app.
+              Call or WhatsApp Business on {company.phoneInternational}. Use the role addresses for project, support,
+              partnership, billing or legal correspondence. The contact form on this website only prepares
+              an email draft in your own mail app.
             </p>
             <Link className="button button--ink" to="/contact">
               Discuss a project
@@ -103,8 +114,9 @@ export default function CompanyPage() {
             </p>
             <p>
               This website does not take payments, create accounts or store enquiry-form submissions. If you
-              email {company.email} or another Solucon role address, that correspondence is used to reply to
-              you and to discuss the work you asked about.
+              email {company.email} or another Solucon role address, or contact us on{' '}
+              {company.phoneInternational} by phone or WhatsApp Business, that correspondence is used to
+              reply to you and to discuss the work you asked about.
             </p>
             <p>
               For a project brief, use the <Link className="link-underline" to="/contact">contact page</Link>.

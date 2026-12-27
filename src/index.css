@@ -202,6 +202,7 @@ main:focus { outline: none; }
 .cta-band .kicker__index { color: var(--ink); }
 .cta-band h2 { font-family: var(--f-display); font-size: clamp(44px, 7.6vw, 124px); font-weight: 500; line-height: 0.92; letter-spacing: -0.055em; max-width: 13ch; text-wrap: balance; }
 .cta-band__actions { display: flex; align-items: center; gap: 32px; margin-top: clamp(40px, 5vw, 64px); }
+.cta-band__actions .link-underline { color: var(--ink); }
 .cta-band__actions p { max-width: 38ch; font-size: 15.5px; }
 
 /* ── Page hero ──────────────────────────────────────────── */
@@ -353,6 +354,11 @@ a.directory__row:hover .directory__arrow svg { transform: translate(2px, -2px); 
 .contact-side { position: sticky; top: calc(var(--header) + 24px); }
 .contact-side__email { display: inline-block; font-family: var(--f-display); font-size: clamp(26px, 2.4vw, 34px); font-weight: 500; letter-spacing: -0.03em; background: linear-gradient(var(--signal), var(--signal)) 0 92% / 100% 0.3em no-repeat; transition: background-size 400ms var(--ease-out); overflow-wrap: anywhere; }
 .contact-side__email:hover { background-size: 100% 0.9em; }
+.contact-channels { display: grid; gap: 10px; margin: 18px 0 0; }
+.contact-channels li { display: grid; gap: 2px; }
+.contact-channels .mono { color: var(--violet-text); }
+.contact-channels a { color: var(--ink); overflow-wrap: anywhere; }
+.contact-channels a:hover { color: var(--violet-text); }
 .role-emails { display: grid; gap: 10px; margin: 18px 0 0; }
 .role-emails li { display: grid; gap: 2px; }
 .role-emails .mono { color: var(--violet-text); }
@@ -395,6 +401,10 @@ a.directory__row:hover .directory__arrow svg { transform: translate(2px, -2px); 
 .footer-email { display: inline-flex; align-items: center; gap: 0.3em; font-family: var(--f-display); font-size: clamp(32px, 6.6vw, 108px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; overflow-wrap: anywhere; transition: color 300ms; }
 .footer-email:hover { color: var(--signal); }
 .footer-email:hover svg { transform: translate(6px, -6px); }
+.footer-channels { display: flex; flex-wrap: wrap; gap: 18px 36px; margin-top: 28px; }
+.footer-channels a { display: grid; gap: 4px; color: #dcddd3; font-size: 18px; }
+.footer-channels a span { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-light); }
+.footer-channels a:hover { color: var(--signal); }
 .footer-grid { display: grid; grid-template-columns: 5fr 2fr 3fr 2fr; gap: 40px; padding-block: 56px; }
 .footer-brand p { margin-top: 20px; max-width: 38ch; color: var(--muted-light); font-size: 15px; }
 .footer-col { display: grid; align-content: start; gap: 10px; font-size: 15px; }
@@ -415,6 +425,7 @@ a.directory__row:hover .directory__arrow svg { transform: translate(2px, -2px); 
 .company-address { display: grid; gap: 4px; font-style: normal; font-family: var(--f-display); font-size: clamp(26px, 2.6vw, 36px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
 .company-note { margin-top: 20px; max-width: 42ch; color: var(--muted); }
 .company-contact { margin-bottom: 8px; font-family: var(--f-display); font-size: clamp(26px, 2.4vw, 34px); font-weight: 500; letter-spacing: -0.03em; }
+.company-page .contact-channels { margin-bottom: 8px; }
 .company-page .role-emails { margin-bottom: 8px; }
 .company-page .button { margin-top: 28px; }
 .company-copy h2 { margin: 0 0 28px; font-family: var(--f-display); font-size: clamp(34px, 3.8vw, 58px); font-weight: 500; line-height: 0.98; letter-spacing: -0.042em; max-width: 16ch; }
