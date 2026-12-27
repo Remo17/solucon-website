@@ -94,6 +94,8 @@ export default function Layout() {
           </nav>
           <div className="wrap mobile-menu__foot">
             <a href={`mailto:${company.email}`}>{company.email}</a>
+            <a href={`tel:${company.phoneTel}`}>Phone {company.phoneLocal}</a>
+            <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp Business {company.phoneLocal}</a>
             <span>{company.marketingLocation}</span>
           </div>
         </div>
@@ -106,10 +108,20 @@ export default function Layout() {
       <footer className="footer">
         <div className="wrap">
           <div className="footer-lead">
-            <p className="kicker kicker--light"><span>Write to us</span></p>
+            <p className="kicker kicker--light"><span>Get in touch</span></p>
             <a className="footer-email" href={`mailto:${company.email}`}>
               {company.email} <ArrowIcon direction="up-right" />
             </a>
+            <div className="footer-channels">
+              <a href={`tel:${company.phoneTel}`}>
+                <span>Phone</span>
+                {company.phoneLocal}
+              </a>
+              <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <span>WhatsApp Business</span>
+                {company.phoneLocal}
+              </a>
+            </div>
           </div>
           <div className="footer-grid">
             <div className="footer-brand">
@@ -128,6 +140,8 @@ export default function Layout() {
               <a href="https://www.google.com/maps?q=178+Kerk+Street+Modimolle" target="_blank" rel="noreferrer">
                 {company.address.street}<br />{company.address.city}, {company.address.province}
               </a>
+              <a href={`tel:${company.phoneTel}`}>Phone {company.phoneLocal}</a>
+              <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp Business {company.phoneLocal}</a>
             </div>
             <div className="footer-col">
               <span>Elsewhere</span>

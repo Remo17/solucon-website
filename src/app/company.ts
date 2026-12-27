@@ -9,6 +9,10 @@ export const company = {
   directorRole: 'Sole Director',
   incomeTaxRef: '9985568196',
   email: 'info@solucon.co.za',
+  phoneLocal: '064 534 8215',
+  phoneInternational: '+27 64 534 8215',
+  phoneTel: '+27645348215',
+  whatsappUrl: 'https://wa.me/27645348215',
   marketingLocation: 'Modimolle, South Africa',
   address: {
     street: '178 Kerk Street',

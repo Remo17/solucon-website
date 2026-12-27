@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
+import { company } from './company'
 import { projects } from './data'
 
 export function ArrowIcon({ direction = 'right' }: { direction?: 'right' | 'up-right' }) {
@@ -149,6 +150,9 @@ export function ContactBand({ title = 'Have a problem worth solving?' }: { title
           <Link className="button button--ink button--large" to="/contact">
             Start a project <ArrowIcon />
           </Link>
+          <a className="link-underline" href={company.whatsappUrl} target="_blank" rel="noopener noreferrer">
+            WhatsApp Business {company.phoneLocal}
+          </a>
           <p>Tell us where the friction is. We’ll help define a practical scope before anything is built.</p>
         </div>
       </div>
