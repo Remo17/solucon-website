@@ -37,8 +37,18 @@ export default function ContactPage() {
       <section className="contact-page section">
         <div className="wrap contact-page__grid">
           <aside className="contact-side">
-            <Kicker index="Direct">Prefer email?</Kicker>
+            <Kicker index="Direct">Call, WhatsApp or email</Kicker>
             <a className="contact-side__email" href={`mailto:${company.email}`}>{company.email}</a>
+            <ul className="contact-channels">
+              <li>
+                <span className="mono">Phone</span>
+                <a href={`tel:${company.phoneTel}`}>{company.phoneLocal}</a>
+              </li>
+              <li>
+                <span className="mono">WhatsApp Business</span>
+                <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer">{company.phoneLocal}</a>
+              </li>
+            </ul>
             <ul className="role-emails">
               {roleEmails.map((role) => (
                 <li key={role.email}>
