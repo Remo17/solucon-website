@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { ContactBand, Kicker, PageHero, Split } from '../components'
-import { company, registeredAddressLines } from '../company'
+import { company, registeredAddressLines, roleEmails } from '../company'
 
 const identity = [
   ['Legal name', company.legalName],
@@ -71,9 +71,17 @@ export default function CompanyPage() {
             <p className="company-contact" data-reveal>
               <a className="link-underline" href={`mailto:${company.email}`}>{company.email}</a>
             </p>
+            <ul className="role-emails" data-reveal>
+              {roleEmails.map((role) => (
+                <li key={role.email}>
+                  <span className="mono">{role.label}</span>
+                  <a href={`mailto:${role.email}`}>{role.email}</a>
+                </li>
+              ))}
+            </ul>
             <p className="company-note" data-reveal>
-              Write to this address for project, supplier or legal correspondence. The contact form on this
-              website only prepares an email draft in your own mail app.
+              Use these role addresses for project, support, partnership, billing or legal correspondence.
+              The contact form on this website only prepares an email draft in your own mail app.
             </p>
             <Link className="button button--ink" to="/contact">
               Discuss a project
@@ -95,8 +103,8 @@ export default function CompanyPage() {
             </p>
             <p>
               This website does not take payments, create accounts or store enquiry-form submissions. If you
-              email {company.email}, that correspondence is used to reply to you and to discuss the work you
-              asked about.
+              email {company.email} or another Solucon role address, that correspondence is used to reply to
+              you and to discuss the work you asked about.
             </p>
             <p>
               For a project brief, use the <Link className="link-underline" to="/contact">contact page</Link>.

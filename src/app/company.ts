@@ -8,7 +8,7 @@ export const company = {
   director: 'Remoratile Tjia',
   directorRole: 'Sole Director',
   incomeTaxRef: '9985568196',
-  email: 'soluconza@gmail.com',
+  email: 'info@solucon.co.za',
   marketingLocation: 'Modimolle, South Africa',
   address: {
     street: '178 Kerk Street',
@@ -26,3 +26,10 @@ export const registeredAddressLines = [
 ] as const
 
 export const registeredAddress = registeredAddressLines.join(', ')
+
+export const roleEmails = [
+  { label: 'General enquiries', email: 'info@solucon.co.za' },
+  { label: 'Technical & support', email: 'support@solucon.co.za' },
+  { label: 'Marketing & partnerships', email: 'marketing@solucon.co.za' },
+  { label: 'Accounts & billing', email: 'accounts@solucon.co.za' },
+] as const

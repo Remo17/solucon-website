@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { ArrowIcon, Kicker, PageHero } from '../components'
-import { company, registeredAddressLines } from '../company'
+import { company, registeredAddressLines, roleEmails } from '../company'
 import { customSystems, packages } from '../data'
 
 const steps = [
@@ -39,6 +39,14 @@ export default function ContactPage() {
           <aside className="contact-side">
             <Kicker index="Direct">Prefer email?</Kicker>
             <a className="contact-side__email" href={`mailto:${company.email}`}>{company.email}</a>
+            <ul className="role-emails">
+              {roleEmails.map((role) => (
+                <li key={role.email}>
+                  <span className="mono">{role.label}</span>
+                  <a href={`mailto:${role.email}`}>{role.email}</a>
+                </li>
+              ))}
+            </ul>
             <p className="contact-side__address">
               {registeredAddressLines.map((line) => <span key={line}>{line}<br /></span>)}
             </p>
