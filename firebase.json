@@ -43,6 +43,14 @@
       {
         "source": "/contact/",
         "destination": "/index.html"
+      },
+      {
+        "source": "/company",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/company/",
+        "destination": "/index.html"
       }
     ]
   }

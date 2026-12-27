@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import { ArrowIcon, Kicker, PageHero } from '../components'
-import { services } from '../data'
+import { company, registeredAddressLines } from '../company'
+import { customSystems, packages } from '../data'
 
 const steps = [
   ['You prepare', 'Fill in the brief. Submitting opens a pre-written draft in your own email app.'],
@@ -21,7 +23,7 @@ export default function ContactPage() {
       '',
       String(data.get('brief')).trim(),
     ].join('\n')
-    window.location.href = `mailto:soluconza@gmail.com?subject=${encodeURIComponent('Project enquiry — Solucon')}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent('Project enquiry — Solucon')}&body=${encodeURIComponent(body)}`
     setDraftOpened(true)
   }
   return (
@@ -36,8 +38,16 @@ export default function ContactPage() {
         <div className="wrap contact-page__grid">
           <aside className="contact-side">
             <Kicker index="Direct">Prefer email?</Kicker>
-            <a className="contact-side__email" href="mailto:soluconza@gmail.com">soluconza@gmail.com</a>
-            <p className="contact-side__address">178 Kerk Street<br />Modimolle, South Africa</p>
+            <a className="contact-side__email" href={`mailto:${company.email}`}>{company.email}</a>
+            <p className="contact-side__address">
+              {registeredAddressLines.map((line) => <span key={line}>{line}<br /></span>)}
+            </p>
+            <p className="contact-side__legal">
+              {company.legalName}<br />
+              Reg. No. {company.registrationNumber}<br />
+              Income Tax Ref: {company.incomeTaxRef}<br />
+              <Link className="link-underline" to="/company">Company information</Link>
+            </p>
             <ol className="contact-steps" data-reveal="stagger">
               {steps.map(([title, text], i) => (
                 <li key={title}><span className="mono">0{i + 1}</span><div><strong>{title}</strong><p>{text}</p></div></li>
@@ -65,7 +75,7 @@ export default function ContactPage() {
             </label>
             <fieldset className="chips">
               <legend>Closest area <em>(optional)</em></legend>
-              {[...services.map((s) => s.title), 'Not sure yet'].map((label) => (
+              {[...packages.map((pkg) => `${pkg.name} website`), ...customSystems.map((item) => item.title), 'Not sure yet'].map((label) => (
                 <label key={label}>
                   <input type="radio" name="area" value={label} />
                   <span>{label}</span>
@@ -81,8 +91,8 @@ export default function ContactPage() {
               <button className="button button--signal button--large" type="submit">Prepare email draft <ArrowIcon /></button>
               <p className="form-note" role="status">
                 {draftOpened
-                  ? 'Your email app has been requested. Nothing has been sent yet. If no draft appeared, email soluconza@gmail.com directly.'
-                  : 'No email app set up? Email soluconza@gmail.com from your usual webmail.'}
+                  ? `Your email app has been requested. Nothing has been sent yet. If no draft appeared, email ${company.email} directly.`
+                  : `No email app set up? Email ${company.email} from your usual webmail.`}
               </p>
             </div>
           </form>

@@ -7,6 +7,7 @@ const pages: Record<string, [string, string]> = {
   '/work': ['Work | Solucon', 'Case studies for Bokamoso Geomatics and Taxila Secondary School, two live websites designed and built by Solucon.'],
   '/about': ['About & team | Solucon', 'Meet Remoratile Tjia and explore the principles behind Solucon, a South African technology company focused on useful design and practical engineering.'],
   '/contact': ['Discuss your project | Solucon', 'Contact Solucon in Modimolle, South Africa. Prepare an email brief for a website, web application or connected system.'],
+  '/company': ['Company information | Solucon', 'SOLUCONZA (Pty) Ltd, trading as Solucon. CIPC registration 2026/005774/07, SARS income tax reference 9985568196, and the registered address in Modimolle.'],
 }
 
 export function usePageMetadata(path: string) {
