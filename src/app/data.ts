@@ -159,6 +159,8 @@ export type StarterOffer = {
   priceNote: string
   summary: string
   includes: string[]
+  excludes?: string[]
+  notes?: string[]
 }
 
 export const starterOffers: StarterOffer[] = [
@@ -182,12 +184,26 @@ export const starterOffers: StarterOffer[] = [
     price: 'R2,200',
     priceNote: 'once-off setup',
     summary:
-      'The operating layer behind a professional presence: domain, DNS, hosting, HTTPS and business email on your own domain, with accounts kept in your name.',
+      'A capped once-off setup for a professional presence: 1 domain configuration, 1 business email account setup, and 1 Google Business Profile setup, with 1 consolidated revision round. Delivery is capped at 4 internal hours.',
     includes: [
-      'Domain registration or transfer guidance',
-      'DNS configuration',
-      'Hosting and HTTPS',
-      'Business email on your domain',
+      '1 domain configuration',
+      '1 business email account setup',
+      '1 Google Business Profile setup',
+      '1 consolidated revision round, capped at 4 internal delivery hours',
+    ],
+    excludes: [
+      'Third-party domain renewals',
+      'Email and hosting subscriptions',
+      'Paid software',
+      'Copywriting',
+      'Website builds',
+      'Mailbox or DNS migrations',
+      'Historical data recovery',
+    ],
+    notes: [
+      'Work beyond this scope requires a written change order.',
+      'The client pays third-party subscriptions directly.',
+      'Google controls Google Business Profile verification, so verification timing is not guaranteed. External verification delays pause the delivery clock.',
     ],
   },
 ]
@@ -315,11 +331,13 @@ export const carePlansNote =
   'Unused hours do not roll over. A minor change is a text, image or small layout edit on an existing page. New pages and features are quoted separately. Response targets are not resolution guarantees. Hosting and third-party licences are excluded. Plans cover websites built by Solucon. An Annual Care Plan bills 10 months for 12 months of cover.'
 
 export const engagementTerms = [
-  'A 50% deposit is due after Design starts. That deposit is non-refundable.',
-  'The remaining 50% is due before handover.',
-  'If you do not respond within 5 business days after a deliverable is submitted for review, the deliverable is deemed accepted.',
-  'Solucon retains the right to reuse its own libraries, components, tooling and non-client-specific patterns. Client content, brand assets and confidential materials stay with the client.',
+  'A 50% deposit is due after Design starts. The remaining 50% is due before handover.',
+  'If a project is cancelled, Solucon calculates the value of work performed up to the effective cancellation date plus any reasonable, documented, non-recoverable third-party commitments incurred. Payments received are reconciled against those amounts and any refundable balance is handled in accordance with the applicable agreement and South African consumer-protection legislation. Nothing in these terms limits non-excludable statutory consumer rights.',
+  'The 5-business-day review window applies after written readiness notice against the objective acceptance criteria in the applicable SOW. Deemed acceptance applies only to objectively testable scope items where the client does not respond after that notice. Deemed acceptance never waives latent defects, fraud or intentional misconduct, express warranty rights, or statutory consumer rights.',
+  'Upon full payment under the applicable SOW, Solucon assigns copyright in the specifically identified bespoke deliverables created exclusively for the client, executed in writing under the agreement. Solucon retains all pre-existing tools, methodologies, generic components, frameworks, and reusable libraries, and grants the client a perpetual, worldwide, royalty-free licence to use, maintain, and modify any retained material incorporated into the deliverable. Third-party and open-source components remain under their own licences. Client content, brand assets and confidential materials stay with the client.',
+  'General aggregate liability is capped at fees paid or payable under the affected SOW and excludes indirect or consequential loss to the extent legally permissible. This does not exclude fraud, intentional misconduct, gross negligence, or liability that cannot lawfully be limited.',
   'Domain, hosting and third-party subscriptions are paid directly to providers.',
+  'SOLUCONZA (Pty) Ltd is not currently VAT-registered; quotes and invoices do not charge VAT.',
 ]
 
 export const customSystems: { id?: string; title: string; description: string }[] = [
@@ -387,34 +405,49 @@ export const partnerCapabilities = [
 
 export const partnerWorkflow = [
   ['Mutual NDA', 'A mutual NDA is signed before any client brief, files or credentials are shared.'],
-  ['4-hour partner SLA', 'Partner messages receive a first response within 4 business hours on SAST working days.'],
+  ['Published response targets', 'Active contracted agency engagements use published SAST weekday coverage and tiered P1 to P4 initial response targets.'],
   ['Async delivery', 'Work moves through Git, Figma and Linear, with written updates instead of standing meetings.'],
   ['Time-zone overlap', 'The studio works in SAST (UTC+2), which overlaps UK mornings and US East Coast mornings.'],
 ]
 
+export const partnerCoverageHours =
+  'Monday to Friday, 09:00 to 16:00 SAST (UTC+2), excluding South African public holidays.'
+
+export const partnerSlaIntro =
+  'These initial response and triage targets apply only to active contracted agency engagements, and only during the published coverage hours. They are not guaranteed resolution times. Weekend, public-holiday and out-of-hours coverage is available only where separately agreed in writing.'
+
+export const partnerSlaTiers = [
+  ['P1 Critical', 'Production outage or security incident', 'Initial response within 4 business hours'],
+  ['P2 High', 'Blocked active sprint or major defect', 'Initial response within 1 business day'],
+  ['P3 / P4 Standard', 'Feature requests, routine feedback and general enquiries', 'Initial response within 2 business days'],
+] as const
+
 export const partnerRates = [
   {
     name: 'Day rate',
-    zar: 'R3,800 to R4,800',
-    usd: '~$220 to $280',
-    gbp: '~£175 to £220',
-    note: 'Benchmark day rate for planned partner capacity.',
+    zar: 'R4,200 to R5,000',
+    usd: '$235 to $280',
+    gbp: '£185 to £220',
+    note: 'Benchmark day rate for planned partner capacity. Sprint and monthly block rates stay aligned with this effective hourly range.',
   },
   {
     name: '1-week sprint',
     zar: 'R18,000',
-    usd: '~$1,000',
-    gbp: '~£800',
-    note: 'A focused delivery week against an agreed brief.',
+    usd: '~$1,005',
+    gbp: '~£790',
+    note: 'Maximum 32-hour delivery block. Full 5-day / 40-hour capacity is R21,000 to R25,000 (~$1,175 to $1,400 / ~£925 to £1,100).',
   },
   {
     name: '20-hour monthly partner block',
-    zar: 'R9,500 / mo',
-    usd: '~$525',
-    gbp: '~£420',
-    note: 'Reserved monthly capacity for recurring overflow.',
+    zar: 'R11,000 to R12,500/mo',
+    usd: '~$615 to $700',
+    gbp: '~£480 to £550',
+    note: 'Reserved monthly capacity for recurring overflow. Unused hours, rollover and overage are governed by the SOW. This is reserved capacity, not unlimited availability.',
   },
 ]
+
+export const partnerRateNote =
+  "Published USD and GBP figures are indicative commercial benchmarks. Quotes are issued in the agreed billing currency, valid for 7 calendar days, and exclude bank or intermediary transfer deductions, which are for the payer's account."
 
 export const pressBoilerplate50 =
   'Solucon is the trading name of SOLUCONZA (Pty) Ltd, a technology studio registered in South Africa and based in Modimolle, Limpopo. Solucon designs and builds websites, software and learning platforms, and configures domains, hosting and business email for client organisations across South Africa, the United Kingdom and the United States.'

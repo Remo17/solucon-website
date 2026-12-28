@@ -1,7 +1,15 @@
 import { Link } from 'react-router'
 import { ArrowIcon, ContactBand, Kicker, PageHero, Split } from '../components'
 import { company } from '../company'
-import { partnerCapabilities, partnerRates, partnerWorkflow } from '../data'
+import {
+  partnerCapabilities,
+  partnerCoverageHours,
+  partnerRateNote,
+  partnerRates,
+  partnerSlaIntro,
+  partnerSlaTiers,
+  partnerWorkflow,
+} from '../data'
 
 export default function PartnersPage() {
   return (
@@ -56,9 +64,29 @@ export default function PartnersPage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <Kicker index="03">Benchmark rate card</Kicker>
+            <Kicker index="03">Partner response targets</Kicker>
+            <h2 data-reveal="words"><Split text="Published SAST weekday coverage." /></h2>
+            <p data-reveal>
+              Published coverage hours: {partnerCoverageHours} {partnerSlaIntro}
+            </p>
+          </div>
+          <ol className="partner-grid partner-grid--sla" data-reveal="stagger">
+            {partnerSlaTiers.map(([title, scope, target]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{scope}. {target}.</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section--rule">
+        <div className="wrap">
+          <div className="section-head">
+            <Kicker index="04">Benchmark rate card</Kicker>
             <h2 data-reveal="words"><Split text="Published partner rates." /></h2>
-            <p data-reveal>USD and GBP figures are approximate conversions for planning. Final quotes are confirmed in writing.</p>
+            <p data-reveal>{partnerRateNote}</p>
           </div>
           <div className="rate-table" data-reveal>
             <div className="rate-table__head" aria-hidden="true">

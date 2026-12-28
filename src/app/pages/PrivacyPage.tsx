@@ -16,7 +16,10 @@ export default function PrivacyPage() {
           <Kicker index="01">Responsible party</Kicker>
           <p>
             {company.legalName}, registration number {company.registrationNumber}, of {registeredAddress}.
-            The Information Officer is reachable at <a href={`mailto:${company.email}`}>{company.email}</a>.
+            Telephone: {company.phoneInternational}. The Information Officer is reachable at{' '}
+            <a href={`mailto:${company.email}`}>{company.email}</a> or {company.phoneInternational}.{' '}
+            {company.vatNote}. Commercial engagement terms, including cancellation, acceptance, intellectual
+            property and liability, are published on the <Link className="link-underline" to="/terms">terms page</Link>.
           </p>
 
           <Kicker index="02">What we collect</Kicker>

@@ -6,7 +6,7 @@ const pages: Record<string, [string, string]> = {
   '/': ['Solucon | Websites, software and agency partners', 'South African digital studio for websites, software and learning platforms. Direct client work in South Africa, and white-label overflow for UK and US agencies.'],
   '/services': ['Services & pricing | Solucon', 'Paid Discovery R1,500, Digital Foundation R2,200, Essential from R5,500, Business R10,500 and Premium from R19,500, plus monthly and annual care plans.'],
   '/work': ['Work | Solucon', 'Case studies for Bokamoso Geomatics and Taxila Secondary School, with challenge, architecture, deliverable and verified outcome notes.'],
-  '/partners': ['Agency partners | Solucon', 'White-label React, TypeScript, Firebase, Framer and EdTech overflow for US, UK and South African agencies. Partner rate card and 4-hour SLA.'],
+  '/partners': ['Agency partners | Solucon', 'White-label React, TypeScript, Firebase, Framer and EdTech overflow for US, UK and South African agencies. Partner rate card and published SAST weekday response targets.'],
   '/about': ['About & team | Solucon', 'Meet Remoratile Tjia and the Solucon team. A South African technology studio serving South Africa, the United Kingdom and the United States.'],
   '/press': ['Press kit | Solucon', 'Official Solucon boilerplates, logo pack, founder biography and Signal and Survey colour sheet. Press enquiries: press@solucon.co.za.'],
   '/contact': ['Discuss your project | Solucon', 'Contact Solucon at info@solucon.co.za or 064 534 8215 / WhatsApp Business in Modimolle, South Africa. Send a project or agency partner brief.'],
