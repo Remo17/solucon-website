@@ -10,14 +10,14 @@ export default function AboutPage() {
         index="03"
         eyebrow="About"
         title="Local insight. Careful execution."
-        intro="Solucon is a South African technology studio building clean, dependable systems for business and education. The studio is operated by SOLUCONZA (Pty) Ltd."
+        intro="Solucon is a South African technology studio building clean, dependable systems for business and education. The studio is operated by SOLUCONZA (Pty) Ltd and serves South Africa, the United Kingdom and the United States."
       />
 
       <section className="manifesto section">
         <div className="wrap manifesto__grid">
           <Kicker index="01">Point of view</Kicker>
           <p data-scrub>
-            <Split text="The best technology disappears into the work. Our job sits where useful design, sound engineering and practical problem-solving meet — making every task clearer and every decision easier." />
+            <Split text="The best technology disappears into the work. Our job sits where useful design, sound engineering and practical problem-solving meet, making every task clearer and every decision easier." />
           </p>
         </div>
       </section>
@@ -82,13 +82,13 @@ export default function AboutPage() {
         <div className="wrap facts__grid" data-reveal="stagger">
           <div><span className="mono">Based in</span><strong>{company.marketingLocation}</strong></div>
           <div><span className="mono">Disciplines</span><strong>Design, engineering &amp; strategy</strong></div>
-          <div><span className="mono">Works with</span><strong>Businesses &amp; educators</strong></div>
+          <div><span className="mono">Works with</span><strong>Businesses, agencies &amp; educators</strong></div>
         </div>
         <div className="wrap facts__company" data-reveal>
           <div>
             <span className="mono">Registered company</span>
             <strong>{company.legalName}</strong>
-            <p>Reg. No. {company.registrationNumber} · Income Tax Ref: {company.incomeTaxRef}</p>
+            <p>Reg. No. {company.registrationNumber} · Enterprise No. {company.enterpriseNumber}</p>
           </div>
           <Link className="link-underline" to="/company">Company information</Link>
         </div>

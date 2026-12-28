@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowIcon, ContactBand, Kicker, PackageIcon, PageHero, Split } from '../components'
-import { carePlans, carePlansNote, customSystems, packages } from '../data'
+import { carePlans, carePlansNote, customSystems, engagementTerms, packages, starterOffers } from '../data'
 
 export default function ServicesPage() {
   const [active, setActive] = useState(1)
@@ -12,8 +12,38 @@ export default function ServicesPage() {
         index="01"
         eyebrow="Services & pricing"
         title="Websites that work for your business."
-        intro="Three fixed-scope website packages priced in South African Rand, with optional monthly care plans. Domain, hosting and third-party subscriptions are paid directly to providers. 50% deposit, 50% before handover."
+        intro="Paid discovery, a digital foundation setup, and three website packages priced in South African Rand. Domain, hosting and third-party subscriptions are paid directly to providers."
       />
+
+      <section className="section" id="starters">
+        <div className="wrap">
+          <div className="section-head">
+            <Kicker index="A">Start here</Kicker>
+            <h2 data-reveal="words"><Split text="Discovery and foundation first." /></h2>
+            <p data-reveal>Use these when the website package is not yet the right first step.</p>
+          </div>
+          <ol className="starter-cards" data-reveal="stagger">
+            {starterOffers.map((offer) => (
+              <li key={offer.slug} id={offer.slug} className="pkg-card">
+                <div className="pkg-card__top">
+                  <span className="mono pkg-card__index">{offer.name}</span>
+                  <div className="pkg-card__price-wrap">
+                    <span className="pkg-card__price">{offer.price}</span>
+                    <span className="mono pkg-card__note">{offer.priceNote}</span>
+                  </div>
+                </div>
+                <p className="pkg-card__desc">{offer.summary}</p>
+                <ul className="starter-includes">
+                  {offer.includes.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <Link className="button button--ink pkg-card__cta" to="/contact">
+                  Ask about {offer.name} <ArrowIcon />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       <section className="pkg-showcase" aria-labelledby="packages-heading">
         <div className="wrap">
@@ -60,7 +90,7 @@ export default function ServicesPage() {
       <section className="finder section">
         <div className="wrap finder__grid">
           <div>
-            <Kicker index="A">Find your package</Kicker>
+            <Kicker index="B">Find your package</Kicker>
             <h2 className="finder__title">Which of these sounds familiar?</h2>
             <div className="finder__options" role="group" aria-label="Choose the statement closest to your situation">
               {packages.map((pkg, i) => (
@@ -125,9 +155,9 @@ export default function ServicesPage() {
       <section id="care-plans" className="section">
         <div className="wrap">
           <div className="section-head">
-            <Kicker index="B">Monthly care plans</Kicker>
+            <Kicker index="C">Care plans</Kicker>
             <h2 data-reveal="words"><Split text="Keep your site healthy." /></h2>
-            <p data-reveal>Optional ongoing maintenance after your post-launch support window.</p>
+            <p data-reveal>Optional monthly maintenance, or an Annual Care Plan billed as 10 months for 12.</p>
           </div>
           <ol className="care-cards" data-reveal="stagger">
             {carePlans.map((plan) => (
@@ -140,6 +170,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
                 <h3>{plan.name}</h3>
+                <p className="pkg-card__summary">Annual Care Plan: {plan.annualPrice}</p>
                 <p className="pkg-card__desc">{plan.description}</p>
                 <Link className="button button--ink pkg-card__cta" to="/contact">
                   Ask about {plan.name} <ArrowIcon />
@@ -151,10 +182,27 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <section id="terms" className="section section--rule">
+        <div className="wrap engagement__grid">
+          <div>
+            <Kicker index="D">Engagement terms</Kicker>
+            <h2 data-reveal="words"><Split text="Clear commercial rules before work starts." /></h2>
+          </div>
+          <div data-reveal>
+            <ul className="custom-list">
+              {engagementTerms.map((term) => (
+                <li key={term}><span>{term}</span></li>
+              ))}
+            </ul>
+            <Link className="link-underline" to="/terms">Read the full website and engagement terms</Link>
+          </div>
+        </div>
+      </section>
+
       <section id="software" className="section section--rule engagement">
         <div className="wrap engagement__grid">
           <div>
-            <Kicker index="C">Beyond websites</Kicker>
+            <Kicker index="E">Beyond websites</Kicker>
             <h2 data-reveal="words"><Split text="Custom dashboards and integrations are quoted separately." /></h2>
           </div>
           <div data-reveal>
