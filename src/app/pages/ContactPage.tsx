@@ -1,38 +1,104 @@
-import { useState, type FormEvent } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { ArrowIcon, Kicker, PageHero } from '../components'
-import { company, registeredAddressLines, roleEmails } from '../company'
-import { customSystems, packages } from '../data'
+import { company, registeredAddressLines, roleEmails, whatsappPrefill } from '../company'
+import { customSystems, packages, starterOffers } from '../data'
 
-const steps = [
-  ['You prepare', 'Fill in the brief. Submitting opens a pre-written draft in your own email app.'],
-  ['You send', 'Review the draft and send it yourself. Nothing is transmitted by this website.'],
-  ['We reply', 'We respond by email to talk through goals, constraints and a sensible first step.'],
-]
+const endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT?.trim()
+const calcomUrl = import.meta.env.VITE_CALCOM_URL?.trim()
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+type Status = 'idle' | 'sending' | 'sent' | 'draft' | 'error'
+
+function buildBody(data: FormData) {
+  return [
+    `Brief type: ${String(data.get('kind') || 'Project')}`,
+    `Name: ${String(data.get('name')).trim()}`,
+    `Email: ${String(data.get('email')).trim()}`,
+    `Company: ${String(data.get('company') || 'Not supplied').trim()}`,
+    `Market: ${String(data.get('market') || 'Not supplied')}`,
+    `Area: ${String(data.get('area') || 'Not sure yet')}`,
+    `Timeline: ${String(data.get('timeline') || 'Not supplied').trim()}`,
+    `Budget: ${String(data.get('budget') || 'Not supplied').trim()}`,
+    '',
+    String(data.get('brief')).trim(),
+  ].join('\n')
+}
 
 export default function ContactPage() {
-  const [draftOpened, setDraftOpened] = useState(false)
-  function prepareEmail(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<Status>('idle')
+  const [error, setError] = useState('')
+  const whatsappHref = useMemo(
+    () => whatsappPrefill('Hello Solucon, I would like to discuss a project or agency partnership.'),
+    [],
+  )
+  const bookingHref = calcomUrl || `mailto:${company.email}?subject=${encodeURIComponent('15-minute introduction call')}`
+
+  async function submitBrief(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const body = [
-      `Name: ${String(data.get('name')).trim()}`,
-      `Email: ${String(data.get('email')).trim()}`,
-      `Company: ${String(data.get('company') || 'Not supplied').trim()}`,
-      `Area: ${String(data.get('area') || 'Not sure yet')}`,
-      '',
-      String(data.get('brief')).trim(),
-    ].join('\n')
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent('Project enquiry — Solucon')}&body=${encodeURIComponent(body)}`
-    setDraftOpened(true)
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const name = String(data.get('name') || '').trim()
+    const email = String(data.get('email') || '').trim()
+    const brief = String(data.get('brief') || '').trim()
+    if (name.length < 2) {
+      setError('Please enter your name.')
+      setStatus('error')
+      return
+    }
+    if (!emailPattern.test(email)) {
+      setError('Please enter a valid email address.')
+      setStatus('error')
+      return
+    }
+    if (brief.length < 20) {
+      setError('Please describe the work in at least 20 characters.')
+      setStatus('error')
+      return
+    }
+    setError('')
+    const body = buildBody(data)
+    const subject = `${String(data.get('kind') || 'Project')} brief: Solucon`
+
+    if (endpoint) {
+      setStatus('sending')
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            kind: data.get('kind'),
+            name,
+            email,
+            company: String(data.get('company') || '').trim(),
+            market: data.get('market'),
+            area: data.get('area'),
+            timeline: String(data.get('timeline') || '').trim(),
+            budget: String(data.get('budget') || '').trim(),
+            brief,
+          }),
+        })
+        if (!response.ok) throw new Error('Request failed')
+        setStatus('sent')
+        form.reset()
+        return
+      } catch {
+        setStatus('error')
+        setError(`The form service did not accept the brief. Email ${company.email} or use the draft fallback below.`)
+      }
+    }
+
+    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setStatus('draft')
   }
+
   return (
     <>
       <PageHero
         index="04"
         eyebrow="Contact"
         title="Let’s solve something that matters."
-        intro="Tell us what you are working on, where the friction is and what a better outcome would look like."
+        intro="Send a project brief or an agency partner brief. You can also call, WhatsApp Business, or book a 15-minute introduction."
       />
       <section className="contact-page section">
         <div className="wrap contact-page__grid">
@@ -46,9 +112,23 @@ export default function ContactPage() {
               </li>
               <li>
                 <span className="mono">WhatsApp Business</span>
-                <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer">{company.phoneLocal}</a>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer">{company.phoneLocal}</a>
+              </li>
+              <li>
+                <span className="mono">15-minute booking</span>
+                <a href={bookingHref} target={calcomUrl ? '_blank' : undefined} rel={calcomUrl ? 'noopener noreferrer' : undefined}>
+                  {calcomUrl ? 'Book on Cal.com' : `Email ${company.email} to book`}
+                </a>
               </li>
             </ul>
+            <div className="contact-cta-row">
+              <a className="button button--signal" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                WhatsApp Business <ArrowIcon direction="up-right" />
+              </a>
+              <a className="button button--outline" href={bookingHref} target={calcomUrl ? '_blank' : undefined} rel={calcomUrl ? 'noopener noreferrer' : undefined}>
+                Book 15 minutes <ArrowIcon />
+              </a>
+            </div>
             <ul className="role-emails">
               {roleEmails.map((role) => (
                 <li key={role.email}>
@@ -63,20 +143,25 @@ export default function ContactPage() {
             <p className="contact-side__legal">
               {company.legalName}<br />
               Reg. No. {company.registrationNumber}<br />
-              Income Tax Ref: {company.incomeTaxRef}<br />
               <Link className="link-underline" to="/company">Company information</Link>
             </p>
-            <ol className="contact-steps" data-reveal="stagger">
-              {steps.map(([title, text], i) => (
-                <li key={title}><span className="mono">0{i + 1}</span><div><strong>{title}</strong><p>{text}</p></div></li>
-              ))}
-            </ol>
           </aside>
 
-          <form className="contact-form" onSubmit={prepareEmail} aria-describedby="enquiry-help">
+          <form className="contact-form" onSubmit={submitBrief} noValidate aria-describedby="enquiry-help">
             <p className="form-note form-note--lead" id="enquiry-help">
-              This form opens a draft in your email app — nothing is submitted through this website.
+              {endpoint
+                ? 'This form sends a structured brief to Solucon. If the form service is unavailable, you can still prepare an email draft.'
+                : 'This form prepares a draft in your email app. Nothing is stored on this website until you send that email yourself.'}
             </p>
+            <fieldset className="chips">
+              <legend>Brief type</legend>
+              {['Project', 'Agency partner'].map((label) => (
+                <label key={label}>
+                  <input type="radio" name="kind" value={label} defaultChecked={label === 'Project'} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </fieldset>
             <div className="field-row">
               <label className="field">
                 <span>Your name</span>
@@ -92,25 +177,55 @@ export default function ContactPage() {
               <input name="company" type="text" autoComplete="organization" maxLength={160} placeholder="Where do you work?" />
             </label>
             <fieldset className="chips">
+              <legend>Market <em>(optional)</em></legend>
+              {['South Africa', 'United Kingdom', 'United States', 'Other'].map((label) => (
+                <label key={label}>
+                  <input type="radio" name="market" value={label} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <fieldset className="chips">
               <legend>Closest area <em>(optional)</em></legend>
-              {[...packages.map((pkg) => `${pkg.name} website`), ...customSystems.map((item) => item.title), 'Not sure yet'].map((label) => (
+              {[
+                ...starterOffers.map((offer) => offer.name),
+                ...packages.map((pkg) => `${pkg.name} website`),
+                ...customSystems.map((item) => item.title),
+                'Agency overflow',
+                'Not sure yet',
+              ].map((label) => (
                 <label key={label}>
                   <input type="radio" name="area" value={label} />
                   <span>{label}</span>
                 </label>
               ))}
             </fieldset>
+            <div className="field-row">
+              <label className="field">
+                <span>Timeline <em>(optional)</em></span>
+                <input name="timeline" type="text" maxLength={80} placeholder="For example, 4 weeks" />
+              </label>
+              <label className="field">
+                <span>Budget <em>(optional)</em></span>
+                <input name="budget" type="text" maxLength={80} placeholder="If known" />
+              </label>
+            </div>
             <label className="field">
               <span>What can we help with?</span>
-              <textarea required name="brief" rows={6} maxLength={1500} placeholder="What do you need to improve? Include goals, timeline and budget if known." />
+              <textarea required name="brief" rows={6} maxLength={1500} placeholder="What do you need to improve? Include goals, constraints and any partner requirements." />
             </label>
             <p className="form-note">Please don’t include passwords, financial details or other sensitive information.</p>
+            {error && <p className="form-error" role="alert">{error}</p>}
             <div className="form-submit">
-              <button className="button button--signal button--large" type="submit">Prepare email draft <ArrowIcon /></button>
-              <p className="form-note" role="status">
-                {draftOpened
-                  ? `Your email app has been requested. Nothing has been sent yet. If no draft appeared, email ${company.email} directly.`
-                  : `No email app set up? Email ${company.email} from your usual webmail.`}
+              <button className="button button--signal button--large" type="submit" disabled={status === 'sending'}>
+                {endpoint ? (status === 'sending' ? 'Sending brief' : 'Send brief') : 'Prepare email draft'} <ArrowIcon />
+              </button>
+              <p className={`form-note ${status === 'sent' ? 'form-note--success' : ''}`} role="status">
+                {status === 'sent' && 'Your brief has been sent. We will reply by email.'}
+                {status === 'draft' && `Your email app has been requested. Nothing has been sent yet. If no draft appeared, email ${company.email} directly.`}
+                {status === 'idle' && `No email app set up? Email ${company.email} from your usual webmail.`}
+                {status === 'sending' && 'Sending your brief.'}
+                {status === 'error' && `You can still email ${company.email} directly.`}
               </p>
             </div>
           </form>

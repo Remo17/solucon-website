@@ -8,7 +8,7 @@ export default function WorkPage() {
         index="02"
         eyebrow="Work"
         title="Work for real organisations."
-        intro="A company website for a land surveying practice, and a learning platform for a secondary school."
+        intro="A company website for a land surveying practice, and a learning platform for a secondary school. Outcomes are stated only where they can be verified."
       />
 
       <section className="cases">
@@ -54,6 +54,27 @@ export default function WorkPage() {
                   )}
                 </div>
               </div>
+              <dl className="case-star" data-reveal="stagger">
+                <div>
+                  <dt>Challenge</dt>
+                  <dd>{p.challenge}</dd>
+                </div>
+                <div>
+                  <dt>Architecture</dt>
+                  <dd>{p.architecture}</dd>
+                </div>
+                <div>
+                  <dt>Deliverable</dt>
+                  <dd>{p.deliverable}</dd>
+                </div>
+                <div>
+                  <dt>Verified outcome</dt>
+                  <dd>
+                    {p.outcome}
+                    {p.metricsPending && <span className="case-star__pending">Metrics pending</span>}
+                  </dd>
+                </div>
+              </dl>
             </div>
           </article>
         ))}

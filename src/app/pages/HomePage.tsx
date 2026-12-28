@@ -5,7 +5,7 @@ import { projects, services } from '../data'
 const process = [
   ['Discover', 'We map the workflow, the people involved and the friction worth removing.'],
   ['Define', 'Scope, access requirements and handover are agreed before development starts.'],
-  ['Build', 'Design and engineering in visible increments — no black box.'],
+  ['Build', 'Design and engineering in visible increments, with no black box.'],
   ['Hand over', 'Documentation and a clear plan for what you own and maintain next.'],
 ]
 
@@ -16,8 +16,8 @@ export default function HomePage() {
         <Contours className="hero__contours" rings={14} seed={0.6} />
         <div className="wrap hero__inner">
           <div className="hero__meta" data-reveal>
-            <span>Independent digital studio</span>
-            <span>Modimolle, South Africa</span>
+            <span>South African studio · UK and US partners</span>
+            <span>Modimolle, Limpopo</span>
           </div>
           <h1 className="hero__title" data-reveal="words">
             <Split text="Software that makes the work feel" />{' '}
@@ -25,14 +25,15 @@ export default function HomePage() {
           </h1>
           <div className="hero__base">
             <p className="lead" data-reveal>
-              We build software, websites and learning platforms, and set up the domains, hosting, HTTPS
-              and business email behind them, for businesses and schools.
+              Solucon designs and builds websites, software and learning platforms for organisations in
+              South Africa, and works as a white-label partner for agencies in the UK and US.
             </p>
             <div className="hero__actions" data-reveal>
               <Link className="button button--signal button--large" to="/contact">
                 Discuss your project <ArrowIcon />
               </Link>
-              <Link className="link-underline link-underline--light" to="/work">See the work</Link>
+              <Link className="link-underline link-underline--light" to="/services">See services</Link>
+              <Link className="link-underline link-underline--light" to="/partners">Agency partners</Link>
             </div>
           </div>
         </div>
@@ -48,7 +49,7 @@ export default function HomePage() {
             decoding="async"
           />
           <figcaption>
-            <span>For</span> Businesses · Educators · Institutions
+            <span>For</span> Businesses · Agencies · Educators
           </figcaption>
         </figure>
       </section>
@@ -122,6 +123,29 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="section section--rule">
+        <div className="wrap engagement__grid">
+          <div>
+            <Kicker index="05">Two ways to start</Kicker>
+            <h2 data-reveal="words"><Split text="Direct clients and agency partners." /></h2>
+          </div>
+          <div className="home-paths" data-reveal>
+            <article>
+              <span className="mono">South Africa</span>
+              <h3>Start a client project</h3>
+              <p>Paid discovery, website packages and custom systems, with published prices in Rand.</p>
+              <Link className="button button--ink" to="/services">View services <ArrowIcon /></Link>
+            </article>
+            <article>
+              <span className="mono">UK, US and SA agencies</span>
+              <h3>White-label overflow</h3>
+              <p>React, TypeScript, Firebase, Framer and EdTech capacity, with a partner rate card.</p>
+              <Link className="button button--outline" to="/partners">Partner with Solucon <ArrowIcon /></Link>
+            </article>
+          </div>
         </div>
       </section>
 

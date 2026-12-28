@@ -7,13 +7,18 @@ export const company = {
   incorporatedOnIso: '2026-12-19',
   director: 'Remoratile Tjia',
   directorRole: 'Sole Director',
-  incomeTaxRef: '[REDACTED]',
   email: 'info@solucon.co.za',
+  partnersEmail: 'partners@solucon.co.za',
+  pressEmail: 'press@solucon.co.za',
+  accountsEmail: 'accounts@solucon.co.za',
+  supportEmail: 'support@solucon.co.za',
+  marketingEmail: 'marketing@solucon.co.za',
   phoneLocal: '064 534 8215',
   phoneInternational: '+27 64 534 8215',
   phoneTel: '+27645348215',
   whatsappUrl: 'https://wa.me/27645348215',
-  marketingLocation: 'Modimolle, South Africa',
+  marketingLocation: 'Modimolle, Limpopo, South Africa',
+  markets: 'South Africa, the United Kingdom and the United States',
   address: {
     street: '178 Kerk Street',
     city: 'Modimolle',
@@ -32,8 +37,13 @@ export const registeredAddressLines = [
 export const registeredAddress = registeredAddressLines.join(', ')
 
 export const roleEmails = [
-  { label: 'General enquiries', email: 'info@solucon.co.za' },
-  { label: 'Technical & support', email: 'support@solucon.co.za' },
-  { label: 'Marketing & partnerships', email: 'marketing@solucon.co.za' },
-  { label: 'Accounts & billing', email: 'accounts@solucon.co.za' },
+  { label: 'General enquiries', email: company.email },
+  { label: 'Agency partners', email: company.partnersEmail },
+  { label: 'Press', email: company.pressEmail },
+  { label: 'Technical and support', email: company.supportEmail },
+  { label: 'Marketing', email: company.marketingEmail },
+  { label: 'Accounts and billing', email: company.accountsEmail },
 ] as const
+
+export const whatsappPrefill = (message: string) =>
+  `${company.whatsappUrl}?text=${encodeURIComponent(message)}`
