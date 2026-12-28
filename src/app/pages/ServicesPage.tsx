@@ -36,6 +36,19 @@ export default function ServicesPage() {
                 <ul className="starter-includes">
                   {offer.includes.map((item) => <li key={item}>{item}</li>)}
                 </ul>
+                {offer.excludes && (
+                  <>
+                    <span className="mono starter-label">Not included</span>
+                    <ul className="starter-excludes">
+                      {offer.excludes.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </>
+                )}
+                {offer.notes && (
+                  <ul className="starter-notes">
+                    {offer.notes.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                )}
                 <Link className="button button--ink pkg-card__cta" to="/contact">
                   Ask about {offer.name} <ArrowIcon />
                 </Link>
