@@ -1,13 +1,18 @@
 import { useEffect } from 'react'
 
 const origin = 'https://solucon.co.za'
+const ogImage = `${origin}/assets/og-solucon.png`
 const pages: Record<string, [string, string]> = {
-  '/': ['Solucon | Websites, software & connected systems', 'South African digital design and development for businesses and educators. Explore websites, web applications and learning projects, then discuss your brief.'],
-  '/services': ['Services & pricing | Solucon', 'Fixed-scope website packages from Solucon: Essential (R5,500), Business (R10,500) and Premium (from R19,500), plus monthly care plans from R599. Custom dashboards and integrations are quoted separately.'],
-  '/work': ['Work | Solucon', 'Case studies for Bokamoso Geomatics and Taxila Secondary School, two live websites designed and built by Solucon.'],
-  '/about': ['About & team | Solucon', 'Meet Remoratile Tjia and explore the principles behind Solucon, a South African technology company focused on useful design and practical engineering.'],
-  '/contact': ['Discuss your project | Solucon', 'Contact Solucon at info@solucon.co.za or 064 534 8215 / WhatsApp Business in Modimolle, South Africa. Prepare an email brief for a website, web application or connected system.'],
-  '/company': ['Company information | Solucon', 'SOLUCONZA (Pty) Ltd, trading as Solucon. CIPC registration 2026/005774/07, SARS income tax reference [REDACTED], registered address in Modimolle, phone and WhatsApp Business 064 534 8215, and role emails at solucon.co.za.'],
+  '/': ['Solucon | Websites, software and agency partners', 'South African digital studio for websites, software and learning platforms. Direct client work in South Africa, and white-label overflow for UK and US agencies.'],
+  '/services': ['Services & pricing | Solucon', 'Paid Discovery R1,500, Digital Foundation R2,200, Essential from R5,500, Business R10,500 and Premium from R19,500, plus monthly and annual care plans.'],
+  '/work': ['Work | Solucon', 'Case studies for Bokamoso Geomatics and Taxila Secondary School, with challenge, architecture, deliverable and verified outcome notes.'],
+  '/partners': ['Agency partners | Solucon', 'White-label React, TypeScript, Firebase, Framer and EdTech overflow for US, UK and South African agencies. Partner rate card and 4-hour SLA.'],
+  '/about': ['About & team | Solucon', 'Meet Remoratile Tjia and the Solucon team. A South African technology studio serving South Africa, the United Kingdom and the United States.'],
+  '/press': ['Press kit | Solucon', 'Official Solucon boilerplates, logo pack, founder biography and Signal and Survey colour sheet. Press enquiries: press@solucon.co.za.'],
+  '/contact': ['Discuss your project | Solucon', 'Contact Solucon at info@solucon.co.za or 064 534 8215 / WhatsApp Business in Modimolle, South Africa. Send a project or agency partner brief.'],
+  '/company': ['Company information | Solucon', 'SOLUCONZA (Pty) Ltd, trading as Solucon. CIPC registration 2026/005774/07, registered address in Modimolle, phone and WhatsApp Business 064 534 8215, and role emails at solucon.co.za.'],
+  '/privacy': ['Privacy policy | Solucon', 'POPIA privacy policy for SOLUCONZA (Pty) Ltd. Information Officer: info@solucon.co.za. UK GDPR and US DPA terms available on request.'],
+  '/terms': ['Terms | Solucon', 'Website and engagement terms for SOLUCONZA (Pty) Ltd, trading as Solucon, under South African law.'],
 }
 
 export function usePageMetadata(path: string) {
@@ -29,7 +34,11 @@ export function usePageMetadata(path: string) {
     meta('property', 'og:description', description)
     meta('property', 'og:type', 'website')
     meta('property', 'og:url', origin + path)
-    // Preserve a host-configured noindex directive on private previews.
+    meta('property', 'og:image', ogImage)
+    meta('name', 'twitter:card', 'summary_large_image')
+    meta('name', 'twitter:image', ogImage)
+    meta('name', 'twitter:title', title)
+    meta('name', 'twitter:description', description)
     const robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]')
     if (robots?.dataset.routeManaged || !robots) {
       meta('name', 'robots', page ? 'index, follow' : 'noindex, follow')

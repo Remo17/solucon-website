@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-label="Solucon">
+  <rect width="720" height="200" fill="#111210"/>
+  <g transform="translate(36 40)">
+    <rect width="120" height="120" rx="28" fill="#fbfaf5"/>
+    <path fill="none" stroke="#111210" stroke-width="11" stroke-linecap="square" stroke-linejoin="round" d="M82 30H51C39.4 30 30 39.4 30 51s9.4 21 21 21h18c6.1 0 11 4.9 11 11s-4.9 11-11 11H37"/>
+    <rect fill="#5b5cf0" x="77" y="24.5" width="11" height="11"/>
+    <rect fill="#5b5cf0" x="31.5" y="88.5" width="11" height="11"/>
+  </g>
+  <g fill="none" stroke="#fbfaf5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(184 58)">
+    <path d="M38 12c-14 0-24 7-24 17s12 14 24 17 24 7 24 17-10 17-24 17"/>
+    <circle cx="90" cy="40" r="20"/>
+    <path d="M128 6v68"/>
+    <path d="M150 18v28c0 14 9 20 20 20s20-6 20-20V18"/>
+    <path d="M246 24c-7-7-18-9-27-2s-11 18-4 29 18 13 27 6"/>
+    <circle cx="290" cy="40" r="20"/>
+    <path d="M328 60V30c0-12 9-18 18-18s18 6 18 18v30"/>
+  </g>
+</svg>

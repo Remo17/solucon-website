@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120" role="img" aria-label="Solucon mark">
+  <rect width="120" height="120" fill="#111210"/>
+  <rect x="12" y="12" width="96" height="96" rx="22" fill="#fbfaf5"/>
+  <path fill="none" stroke="#111210" stroke-width="9" stroke-linecap="square" stroke-linejoin="round" d="M74 32H48c-8.8 0-16 7.2-16 16s7.2 16 16 16h16c5 0 9 4 9 9s-4 9-9 9H38"/>
+  <rect fill="#5b5cf0" x="70" y="27.5" width="9" height="9"/>
+  <rect fill="#5b5cf0" x="33.5" y="79.5" width="9" height="9"/>
+</svg>
