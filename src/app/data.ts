@@ -35,7 +35,7 @@ export const services = [
   {
     number: '04',
     slug: 'email',
-    need: 'We still send business email from personal Gmail addresses.',
+    need: 'We still send business email from personal webmail addresses.',
     title: 'Business email & Google Workspace',
     short: 'Professional email on your own domain, with shared tools for your team.',
     description:
@@ -80,6 +80,11 @@ type Project = {
   image: string
   logo: string
   summary: string
+  challenge: string
+  architecture: string
+  deliverable: string
+  outcome: string
+  metricsPending: boolean
   role: string[]
   scope: string[]
 }
@@ -98,6 +103,15 @@ export const projects: Project[] = [
     logo: '/partners/bokamoso-geomatics.png',
     summary:
       'A geomatics and land surveying practice led by Kereng Senna, a registered Professional Land Surveyor, serving municipal, public and private clients. The site presents five survey disciplines and a record of projects across the North West.',
+    challenge:
+      'The practice needed a public website that explained five survey disciplines clearly and showed a record of completed work to municipal, public and private clients.',
+    architecture:
+      'A Framer company site structured around discipline first, then project evidence, with dedicated pages for services, projects, expertise and contact.',
+    deliverable:
+      'A live multi-page website at bokamosogeomatics.co.za covering Home, About, Services, Projects, Expertise and Contact, with quote and consultation requests.',
+    outcome:
+      'The site is live and publicly reachable. Traffic, enquiry volume and conversion metrics have not been independently verified, so no performance figures are published here.',
+    metricsPending: true,
     role: [
       'Structured the site around how clients look for a surveyor: discipline first, then evidence of past work.',
       'Designed and built the full site in Framer, with dedicated pages for each service and each project.',
@@ -119,6 +133,15 @@ export const projects: Project[] = [
     logo: '/partners/taxila-secondary.png',
     summary:
       'A learning platform built for Taxila Secondary School to move teaching and school administration online. Learners, teachers and administrators each get their own dashboard, with homework, study materials, marks, attendance and announcements in one place.',
+    challenge:
+      'The school needed one place for learners, teachers and administrators to handle homework, materials, marks, attendance and announcements without relying on scattered files.',
+    architecture:
+      'A role-based web application on Node.js, Express, SQL Server and Python, with separate dashboards, secure accounts, email verification and an AI Tutor tied to each teacher knowledge base.',
+    deliverable:
+      'Learner, teacher and administrator modules covering homework, study materials, marks, attendance, announcements, an AI Tutor, risk reports and year-end promotion.',
+    outcome:
+      'The platform was built for the school workflow described above. Learner outcome, adoption and time-saved metrics have not been independently verified, so none are claimed.',
+    metricsPending: true,
     role: [
       'Built role-based dashboards for learners, teachers and administrators, with secure accounts and email verification.',
       'Gave teachers tools to upload homework, study materials, marks and announcements, and to track attendance and performance.',
@@ -126,6 +149,46 @@ export const projects: Project[] = [
       'Trained a risk-prediction model that flags learners who may need extra support, from their marks and attendance.',
     ],
     scope: ['Learner', 'Teacher', 'Administrator', 'AI Tutor', 'Risk reports', 'Year-end promotion'],
+  },
+]
+
+export type StarterOffer = {
+  slug: string
+  name: string
+  price: string
+  priceNote: string
+  summary: string
+  includes: string[]
+}
+
+export const starterOffers: StarterOffer[] = [
+  {
+    slug: 'discovery',
+    name: 'Paid Discovery',
+    price: 'R1,500',
+    priceNote: 'credited if approved in 14 days',
+    summary:
+      'A paid working session that maps the problem, constraints, access and a recommended first build. If you approve a Solucon proposal within 14 days, the R1,500 is credited against that engagement.',
+    includes: [
+      'Workflow and stakeholder mapping',
+      'Scope, risks and access requirements',
+      'Recommended package or custom quote',
+      'Written next-step note',
+    ],
+  },
+  {
+    slug: 'foundation',
+    name: 'Digital Foundation',
+    price: 'R2,200',
+    priceNote: 'once-off setup',
+    summary:
+      'The operating layer behind a professional presence: domain, DNS, hosting, HTTPS and business email on your own domain, with accounts kept in your name.',
+    includes: [
+      'Domain registration or transfer guidance',
+      'DNS configuration',
+      'Hosting and HTTPS',
+      'Business email on your domain',
+    ],
   },
 ]
 
@@ -149,10 +212,10 @@ export const packages: WebsitePackage[] = [
     slug: 'essential',
     name: 'Essential',
     price: 'R5,500',
-    priceNote: 'once-off',
+    priceNote: 'floor price',
     bestFor: 'Getting started',
     need: 'We need a clean, focused one-page website to get online properly.',
-    lead: 'One scrolling page',
+    lead: 'One scrolling page. R5,500 is the floor for this package.',
     delivery: 'about 1 to 2 weeks',
     includes: [
       'Hero, about, services and contact sections',
@@ -190,7 +253,7 @@ export const packages: WebsitePackage[] = [
     number: '03',
     slug: 'premium',
     name: 'Premium',
-    price: 'from R19,500',
+    price: 'R19,500+',
     priceNote: 'starting price',
     bestFor: 'Advanced corporate site',
     need: 'We need an editable corporate site with custom enquiry workflows and tuning.',
@@ -214,6 +277,7 @@ export type CarePlan = {
   name: string
   price: string
   cadence: string
+  annualPrice: string
   description: string
 }
 
@@ -223,6 +287,7 @@ export const carePlans: CarePlan[] = [
     name: 'Care Basic',
     price: 'R599',
     cadence: '/ month',
+    annualPrice: 'R5,990 / year',
     description:
       'Routine updates, scheduled backups, basic uptime monitoring and a monthly maintenance check.',
   },
@@ -231,6 +296,7 @@ export const carePlans: CarePlan[] = [
     name: 'Care Plus',
     price: 'R999',
     cadence: '/ month',
+    annualPrice: 'R9,990 / year',
     description:
       'Everything in Basic, plus up to 1 hour of minor content changes, a 48-business-hour response target and a monthly report.',
   },
@@ -239,13 +305,22 @@ export const carePlans: CarePlan[] = [
     name: 'Care Pro',
     price: 'R1,799',
     cadence: '/ month',
+    annualPrice: 'R17,990 / year',
     description:
       'Everything in Plus, plus up to 3 hours of minor changes, priority support and a monthly performance report.',
   },
 ]
 
 export const carePlansNote =
-  'Unused hours do not roll over. A minor change is a text, image or small layout edit on an existing page. New pages and features are quoted separately. Response targets are not resolution guarantees. Hosting and third-party licences are excluded. Plans cover websites built by Solucon.'
+  'Unused hours do not roll over. A minor change is a text, image or small layout edit on an existing page. New pages and features are quoted separately. Response targets are not resolution guarantees. Hosting and third-party licences are excluded. Plans cover websites built by Solucon. An Annual Care Plan bills 10 months for 12 months of cover.'
+
+export const engagementTerms = [
+  'A 50% deposit is due after Design starts. That deposit is non-refundable.',
+  'The remaining 50% is due before handover.',
+  'If you do not respond within 5 business days after a deliverable is submitted for review, the deliverable is deemed accepted.',
+  'Solucon retains the right to reuse its own libraries, components, tooling and non-client-specific patterns. Client content, brand assets and confidential materials stay with the client.',
+  'Domain, hosting and third-party subscriptions are paid directly to providers.',
+]
 
 export const customSystems: { id?: string; title: string; description: string }[] = [
   {
@@ -288,7 +363,7 @@ export const team: TeamMember[] = [
     name: 'Mothibi Malebana',
     role: 'Technical Engineer',
     note: '14× IBM certified.',
-    linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Mothibi%20Malebana',
+    linkedin: 'https://www.linkedin.com/in/mothibi-malebana',
   },
   {
     name: 'Bontle Tjia',
@@ -302,3 +377,72 @@ export const principles = [
   ['Built to keep working', 'Performance, security and reliability are considered from day one.'],
   ['A partner, not a vendor', 'We work closely with your team and communicate without the technical fog.'],
 ]
+
+export const partnerCapabilities = [
+  ['React and TypeScript', 'Product interfaces, dashboards and typed front ends for overflow delivery.'],
+  ['Firebase', 'Auth, data and hosting setups for lean product teams that need a working backend quickly.'],
+  ['Framer', 'Marketing sites and campaign pages that agencies can white-label under their own client relationship.'],
+  ['EdTech overflow', 'Learning platforms, teacher tools and school administration modules when education work spikes.'],
+]
+
+export const partnerWorkflow = [
+  ['Mutual NDA', 'A mutual NDA is signed before any client brief, files or credentials are shared.'],
+  ['4-hour partner SLA', 'Partner messages receive a first response within 4 business hours on SAST working days.'],
+  ['Async delivery', 'Work moves through Git, Figma and Linear, with written updates instead of standing meetings.'],
+  ['Time-zone overlap', 'The studio works in SAST (UTC+2), which overlaps UK mornings and US East Coast mornings.'],
+]
+
+export const partnerRates = [
+  {
+    name: 'Day rate',
+    zar: 'R3,800 to R4,800',
+    usd: '~$220 to $280',
+    gbp: '~£175 to £220',
+    note: 'Benchmark day rate for planned partner capacity.',
+  },
+  {
+    name: '1-week sprint',
+    zar: 'R18,000',
+    usd: '~$1,000',
+    gbp: '~£800',
+    note: 'A focused delivery week against an agreed brief.',
+  },
+  {
+    name: '20-hour monthly partner block',
+    zar: 'R9,500 / mo',
+    usd: '~$525',
+    gbp: '~£420',
+    note: 'Reserved monthly capacity for recurring overflow.',
+  },
+]
+
+export const pressBoilerplate50 =
+  'Solucon is the trading name of SOLUCONZA (Pty) Ltd, a technology studio registered in South Africa and based in Modimolle, Limpopo. Solucon designs and builds websites, software and learning platforms, and configures domains, hosting and business email for client organisations across South Africa, the United Kingdom and the United States.'
+
+export const pressBoilerplate150 =
+  'Solucon is the trading name of SOLUCONZA (Pty) Ltd, registration number 2026/005774/07. The studio is based at 178 Kerk Street, Modimolle, Limpopo, South Africa, and works with organisations in South Africa, the United Kingdom and the United States. Solucon designs and builds company websites, web applications, custom software and learning platforms, and sets up the domains, hosting, HTTPS and business email those systems depend on. Delivery starts with a paid discovery session so scope, access and handover are agreed before build work begins. Agencies in the UK, US and South Africa can engage Solucon as a white-label partner for React, TypeScript, Firebase, Framer and education-technology overflow. Remoratile Tjia is the founder and sole director. Press enquiries go to press@solucon.co.za. General enquiries go to info@solucon.co.za or +27 64 534 8215. The official website is solucon.co.za. Media can request the official logo pack, colour sheet and founder biography from the press page.'
+
+export const founderBio =
+  'Remoratile Tjia is the founder and sole director of SOLUCONZA (Pty) Ltd, trading as Solucon. He leads design and engineering from discovery through handover, working with businesses, schools and agency partners from the studio in Modimolle, Limpopo. His public work includes the Bokamoso Geomatics company website and the Taxila Learning Hub built for Taxila Secondary School.'
+
+export const pressAssets = [
+  { file: 'solucon-horizontal-dark.svg', label: 'Horizontal lockup, dark' },
+  { file: 'solucon-horizontal-light.svg', label: 'Horizontal lockup, light' },
+  { file: 'solucon-stacked-dark.svg', label: 'Stacked lockup, dark' },
+  { file: 'solucon-mono-black.svg', label: 'Mono black' },
+  { file: 'solucon-mono-white.svg', label: 'Mono white' },
+  { file: 'solucon-mark-square.svg', label: 'Square mark' },
+] as const
+
+export const brandColours = [
+  ['Ink', '#111210'],
+  ['Ink 2', '#1b1c19'],
+  ['Paper', '#f3f1e8'],
+  ['Paper 2', '#e9e6da'],
+  ['White', '#fbfaf5'],
+  ['Muted', '#5e5f58'],
+  ['Signal', '#d7ff45'],
+  ['Signal ink', '#3c4f00'],
+  ['Violet', '#5b5cf0'],
+  ['Violet text', '#4344c4'],
+] as const

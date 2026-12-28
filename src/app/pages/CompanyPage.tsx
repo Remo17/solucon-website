@@ -8,12 +8,12 @@ const identity = [
   ['Legal status', 'Private company incorporated in South Africa'],
   ['Director', `${company.director} (${company.directorRole})`],
   ['Incorporated', company.incorporatedOn],
+  ['Markets', company.markets],
 ]
 
 const registration = [
   ['CIPC registration number', company.registrationNumber],
   ['Enterprise number', company.enterpriseNumber],
-  ['SARS income tax reference', company.incomeTaxRef],
 ]
 
 export default function CompanyPage() {
@@ -23,7 +23,7 @@ export default function CompanyPage() {
         index="05"
         eyebrow="Company information"
         title="Registered details for Solucon."
-        intro="Solucon is the trading name of SOLUCONZA (Pty) Ltd. These are the company, tax and contact details published for clients, suppliers and anyone using this website."
+        intro="Solucon is the trading name of SOLUCONZA (Pty) Ltd. These are the verified company and contact details published for clients, suppliers and anyone using this website."
       />
 
       <section className="company-page section">
@@ -91,8 +91,7 @@ export default function CompanyPage() {
             </ul>
             <p className="company-note" data-reveal>
               Call or WhatsApp Business on {company.phoneInternational}. Use the role addresses for project, support,
-              partnership, billing or legal correspondence. The contact form on this website only prepares
-              an email draft in your own mail app.
+              partnership, billing, press or legal correspondence.
             </p>
             <Link className="button button--ink" to="/contact">
               Discuss a project
@@ -108,15 +107,15 @@ export default function CompanyPage() {
           <div className="company-copy__body" data-reveal>
             <p>
               {company.legalName}, trading as {company.tradingName}, is the supplier responsible for this
-              website. The registration number, income tax reference, director and registered address above
-              are published so visitors can identify the company under South African electronic-communications
-              and privacy rules.
+              website. The registration number, director and registered address above are published so visitors
+              can identify the company. {company.tradingName} serves organisations in {company.markets}.
             </p>
             <p>
-              This website does not take payments, create accounts or store enquiry-form submissions. If you
-              email {company.email} or another Solucon role address, or contact us on{' '}
+              If you email {company.email} or another Solucon role address, or contact us on{' '}
               {company.phoneInternational} by phone or WhatsApp Business, that correspondence is used to
-              reply to you and to discuss the work you asked about.
+              reply to you and to discuss the work you asked about. See the{' '}
+              <Link className="link-underline" to="/privacy">privacy policy</Link> and{' '}
+              <Link className="link-underline" to="/terms">website terms</Link>.
             </p>
             <p>
               For a project brief, use the <Link className="link-underline" to="/contact">contact page</Link>.

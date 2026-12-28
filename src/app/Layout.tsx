@@ -9,8 +9,26 @@ import { usePageMetadata } from './metadata'
 const navigation = [
   ['Services', '/services'],
   ['Work', '/work'],
+  ['Partners', '/partners'],
   ['About', '/about'],
+  ['Press', '/press'],
 ]
+
+const footerExplore = [
+  ['Home', '/'],
+  ['Services', '/services'],
+  ['Work', '/work'],
+  ['Partners', '/partners'],
+  ['About', '/about'],
+  ['Press', '/press'],
+  ['Contact', '/contact'],
+] as const
+
+const footerLegal = [
+  ['Company', '/company'],
+  ['Privacy', '/privacy'],
+  ['Terms', '/terms'],
+] as const
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -40,7 +58,7 @@ export default function Layout() {
         menuButton.current?.focus()
       }
     }
-    const resize = () => window.innerWidth > 900 && setMenuOpen(false)
+    const resize = () => window.innerWidth > 1100 && setMenuOpen(false)
     document.addEventListener('keydown', close)
     window.addEventListener('resize', resize)
     return () => {
@@ -85,9 +103,9 @@ export default function Layout() {
         </div>
         <div id="mobile-navigation" className={`mobile-menu ${menuOpen ? 'is-open' : ''}`} inert={!menuOpen}>
           <nav aria-label="Mobile navigation" className="wrap">
-            {[...navigation, ['Contact', '/contact']].map(([label, path], i) => (
+            {[...navigation, ['Contact', '/contact'], ['Company', '/company'], ['Privacy', '/privacy'], ['Terms', '/terms']].map(([label, path], i) => (
               <NavLink key={path} to={path} style={{ '--ci': i } as React.CSSProperties}>
-                <span className="nav-index" aria-hidden="true">0{i + 1}</span>
+                <span className="nav-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 {label}
               </NavLink>
             ))}
@@ -126,14 +144,11 @@ export default function Layout() {
           <div className="footer-grid">
             <div className="footer-brand">
               <Logo inverse />
-              <p>Software, websites, domains, hosting and business email for businesses and schools.</p>
+              <p>Software, websites, domains, hosting and business email for organisations in South Africa, the UK and the US.</p>
             </div>
             <div className="footer-col">
               <span>Navigate</span>
-              <Link to="/">Home</Link>
-              {navigation.map(([label, path]) => <Link key={path} to={path}>{label}</Link>)}
-              <Link to="/contact">Contact</Link>
-              <Link to="/company">Company</Link>
+              {footerExplore.map(([label, path]) => <Link key={path} to={path}>{label}</Link>)}
             </div>
             <div className="footer-col">
               <span>Studio</span>
@@ -142,6 +157,7 @@ export default function Layout() {
               </a>
               <a href={`tel:${company.phoneTel}`}>Phone {company.phoneLocal}</a>
               <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp Business {company.phoneLocal}</a>
+              {footerLegal.map(([label, path]) => <Link key={path} to={path}>{label}</Link>)}
             </div>
             <div className="footer-col">
               <span>Elsewhere</span>
@@ -158,7 +174,9 @@ export default function Layout() {
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} {company.legalName}</span>
-            <span>Reg. No. {company.registrationNumber} · Income Tax Ref: {company.incomeTaxRef}</span>
+            <span>Reg. No. {company.registrationNumber}</span>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
             <Link to="/company">Company information</Link>
           </div>
         </div>
