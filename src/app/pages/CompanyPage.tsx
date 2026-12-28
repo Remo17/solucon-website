@@ -109,7 +109,7 @@ export default function CompanyPage() {
             <p>
               {company.legalName}, trading as {company.tradingName}, is the supplier responsible for this
               website. The registration number, director and registered address above are published so visitors
-              can identify the company. {company.tradingName} serves organisations in {company.markets}.
+              can identify the company. {company.tradingName} serves organisations in {company.markets}.{' '}
               {company.vatNote}.
             </p>
             <p>

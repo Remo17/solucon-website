@@ -17,7 +17,7 @@ export default function TermsPage() {
           <Kicker index="01">The company</Kicker>
           <p>
             This website is operated by {company.legalName}, registration number {company.registrationNumber},
-            of {registeredAddress}. Contact: {company.email} or {company.phoneInternational}.
+            of {registeredAddress}. Contact: {company.email} or {company.phoneInternational}.{' '}
             {company.vatNote}.
           </p>
 
