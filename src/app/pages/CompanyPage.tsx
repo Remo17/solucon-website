@@ -14,6 +14,7 @@ const identity = [
 const registration = [
   ['CIPC registration number', company.registrationNumber],
   ['Enterprise number', company.enterpriseNumber],
+  ['VAT status', company.vatNote],
 ]
 
 export default function CompanyPage() {
@@ -109,6 +110,7 @@ export default function CompanyPage() {
               {company.legalName}, trading as {company.tradingName}, is the supplier responsible for this
               website. The registration number, director and registered address above are published so visitors
               can identify the company. {company.tradingName} serves organisations in {company.markets}.
+              {company.vatNote}.
             </p>
             <p>
               If you email {company.email} or another Solucon role address, or contact us on{' '}

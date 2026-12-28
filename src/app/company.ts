@@ -19,6 +19,7 @@ export const company = {
   whatsappUrl: 'https://wa.me/27645348215',
   marketingLocation: 'Modimolle, Limpopo, South Africa',
   markets: 'South Africa, the United Kingdom and the United States',
+  vatNote: 'SOLUCONZA (Pty) Ltd is not currently VAT-registered; quotes and invoices do not charge VAT',
   address: {
     street: '178 Kerk Street',
     city: 'Modimolle',

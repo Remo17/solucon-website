@@ -18,6 +18,7 @@ export default function TermsPage() {
           <p>
             This website is operated by {company.legalName}, registration number {company.registrationNumber},
             of {registeredAddress}. Contact: {company.email} or {company.phoneInternational}.
+            {company.vatNote}.
           </p>
 
           <Kicker index="02">Using this website</Kicker>
@@ -31,7 +32,7 @@ export default function TermsPage() {
           <p>
             Published package prices are starting commercial terms, not a binding quote until we confirm
             scope in writing. Paid Discovery is R1,500 and is credited if you approve a Solucon proposal
-            within 14 days. Custom software is quoted after discovery.
+            within 14 days. Custom software is quoted after discovery. {company.vatNote}.
           </p>
 
           <Kicker index="04">Engagement rules</Kicker>
@@ -47,9 +48,13 @@ export default function TermsPage() {
 
           <Kicker index="06">Intellectual property</Kicker>
           <p>
-            After full payment, you receive the rights needed to use the agreed deliverable. Solucon retains
-            ownership of its reusable libraries, components, tooling and non-client-specific patterns.
-            Third-party fonts, stock, plugins and platform licences remain subject to their own terms.
+            Upon full payment under the applicable SOW, Solucon assigns copyright in the specifically
+            identified bespoke deliverables created exclusively for the client. That assignment is executed
+            in writing under the agreement, consistent with section 22(3) of the Copyright Act, 1978.
+            Solucon retains all pre-existing tools, methodologies, generic components, frameworks, and
+            reusable libraries, and grants the client a perpetual, worldwide, royalty-free licence to use,
+            maintain, and modify any retained material incorporated into the deliverable. Third-party and
+            open-source components remain under their own licences.
           </p>
 
           <Kicker index="07">Care plans</Kicker>
@@ -59,15 +64,36 @@ export default function TermsPage() {
             third-party licences are excluded unless agreed otherwise.
           </p>
 
-          <Kicker index="08">Liability</Kicker>
+          <Kicker index="08">Cancellation and deposits</Kicker>
           <p>
-            The website is provided as information about the studio. To the extent permitted by South African
-            law, the company is not liable for indirect or consequential loss arising from use of the site.
-            Project liability is limited to the fees paid for the affected engagement, except where the law
-            does not allow that limit.
+            If a project is cancelled, Solucon calculates the value of work performed up to the effective
+            cancellation date plus any reasonable, documented, non-recoverable third-party commitments
+            incurred. Payments received are reconciled against those amounts and any refundable balance is
+            handled in accordance with the applicable agreement and South African consumer-protection
+            legislation. Nothing in these terms limits non-excludable statutory consumer rights.
           </p>
 
-          <Kicker index="09">Governing law</Kicker>
+          <Kicker index="09">Acceptance</Kicker>
+          <p>
+            The 5-business-day review window applies after written readiness notice against the objective
+            acceptance criteria in the applicable SOW. Deemed acceptance applies only to objectively
+            testable scope items where the client does not respond after that notice. Deemed acceptance
+            never waives latent defects, fraud or intentional misconduct, express warranty rights, or
+            statutory consumer rights.
+          </p>
+
+          <Kicker index="10">Liability</Kicker>
+          <p>
+            The website is provided as information about the studio. General aggregate liability is capped
+            at fees paid or payable under the affected SOW and excludes indirect or consequential loss to
+            the extent legally permissible. This does not exclude fraud, intentional misconduct, gross
+            negligence, or liability that cannot lawfully be limited.
+          </p>
+
+          <Kicker index="11">VAT</Kicker>
+          <p>{company.vatNote}.</p>
+
+          <Kicker index="12">Governing law</Kicker>
           <p>
             These terms are governed by the laws of the Republic of South Africa. Courts of South Africa
             have jurisdiction, without limiting any mandatory consumer protection that applies to you.

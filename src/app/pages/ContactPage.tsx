@@ -143,6 +143,9 @@ export default function ContactPage() {
             <p className="contact-side__legal">
               {company.legalName}<br />
               Reg. No. {company.registrationNumber}<br />
+              Phone {company.phoneInternational}<br />
+              {company.email}<br />
+              {company.vatNote}.<br />
               <Link className="link-underline" to="/company">Company information</Link>
             </p>
           </aside>
