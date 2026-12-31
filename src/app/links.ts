@@ -3,7 +3,6 @@ import { company } from './company'
 /**
  * Official destinations for https://solucon.co.za/links
  *
- * Only URLs already published in this repository are filled in.
  * Leave a `url` as an empty string to keep that destination off the page.
  * Paste the confirmed public URL into the matching empty field to publish it.
  */
@@ -18,18 +17,21 @@ export const linksPageSocial = {
     // Source: src/app/Layout.tsx footer; index.html Organization sameAs
     url: 'https://x.com/soluconza',
   },
+  linkedin: {
+    label: 'LinkedIn',
+    // Source: src/app/Layout.tsx footer; index.html Organization sameAs
+    url: 'https://www.linkedin.com/company/145326790/',
+  },
   facebook: {
     label: 'Facebook',
-    // MISSING: no Facebook URL is published in this repository.
+    // MISSING: Facebook URL is still unknown.
     // Paste the official Facebook page URL here when it is confirmed.
     url: '',
   },
   googleBusiness: {
-    label: 'Google Business Profile',
-    // MISSING: no Google Business Profile URL is published in this repository.
-    // The footer Google Maps address search is not a Business Profile URL.
-    // Paste the official Google Business Profile URL here when it is confirmed.
-    url: '',
+    label: 'Find us on Google',
+    // Verified Google Business Profile URL. Use this exact listing URL, not a /review variant.
+    url: 'https://g.page/r/CexnivB8RHFGECA/',
   },
 } as const
 
@@ -59,6 +61,7 @@ const socialLinks: LinksPageItem[] = (
   [
     { id: 'instagram', ...linksPageSocial.instagram, icon: 'instagram' as const },
     { id: 'x', ...linksPageSocial.x, icon: 'x' as const },
+    { id: 'linkedin', ...linksPageSocial.linkedin, icon: 'linkedin' as const },
     { id: 'facebook', ...linksPageSocial.facebook, icon: 'facebook' as const },
     { id: 'google-business', ...linksPageSocial.googleBusiness, icon: 'google' as const },
   ] as const
