@@ -11,7 +11,7 @@ export function ArrowIcon({ direction = 'right' }: { direction?: 'right' | 'up-r
   )
 }
 
-export function SocialIcon({ name }: { name: 'instagram' | 'x' | 'linkedin' }) {
+export function SocialIcon({ name }: { name: 'instagram' | 'x' | 'linkedin' | 'facebook' | 'google' }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="icon-social">
       {name === 'instagram' && (
@@ -26,6 +26,15 @@ export function SocialIcon({ name }: { name: 'instagram' | 'x' | 'linkedin' }) {
         <>
           <rect x="3" y="3" width="18" height="18" rx="3" />
           <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0" />
+        </>
+      )}
+      {name === 'facebook' && (
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+      )}
+      {name === 'google' && (
+        <>
+          <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" />
+          <circle cx="12" cy="10" r="2.4" />
         </>
       )}
     </svg>
