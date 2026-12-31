@@ -4,6 +4,7 @@ import AboutPage from './pages/AboutPage'
 import CompanyPage from './pages/CompanyPage'
 import ContactPage from './pages/ContactPage'
 import HomePage from './pages/HomePage'
+import LinksPage from './pages/LinksPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PartnersPage from './pages/PartnersPage'
 import PressPage from './pages/PressPage'
@@ -13,6 +14,7 @@ import TermsPage from './pages/TermsPage'
 import WorkPage from './pages/WorkPage'
 
 export const router = createBrowserRouter([
+  { path: '/links', Component: LinksPage },
   {
     path: '/',
     Component: Layout,

@@ -13,6 +13,7 @@ const pages: Record<string, [string, string]> = {
   '/company': ['Company information | Solucon', 'SOLUCONZA (Pty) Ltd, trading as Solucon. CIPC registration 2026/005774/07, registered address in Modimolle, phone and WhatsApp Business 064 534 8215, and role emails at solucon.co.za.'],
   '/privacy': ['Privacy policy | Solucon', 'POPIA privacy policy for SOLUCONZA (Pty) Ltd. Information Officer: info@solucon.co.za. UK GDPR and US DPA terms available on request.'],
   '/terms': ['Terms | Solucon', 'Website and engagement terms for SOLUCONZA (Pty) Ltd, trading as Solucon, under South African law.'],
+  '/links': ['Solucon | Websites, software & connected systems', 'Official Solucon links: website, quote requests, WhatsApp Business, email and social profiles. Websites, software and connected systems. Built to solve.'],
 }
 
 export function usePageMetadata(path: string) {
